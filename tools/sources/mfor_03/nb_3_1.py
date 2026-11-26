@@ -923,7 +923,7 @@ md(r"""
 * MuJoCo documentation: [joints and bodies in MJCF](https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-joint).
 """),
 
-nav(None, None),
+nav(None, ("3.2 Worked Manipulators: Symbolic Forward Kinematics", "3.2-worked-manipulators.ipynb")),
 ]
 
 if __name__ == "__main__":

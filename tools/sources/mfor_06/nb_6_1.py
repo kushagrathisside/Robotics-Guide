@@ -89,7 +89,7 @@ md(r"""
 Newton's second law for a particle, $\mathbf F = m\,\mathbf a$, contains one scalar of the body, its mass. For an
 extended rigid body the law splits in two. The **translation** of the centre of mass obeys $\mathbf F = m\,\mathbf a_C$
 exactly as for a particle. The **rotation** about the centre of mass obeys Euler's law, which relates the applied torque
-to the rate of change of the angular momentum $\mathbf L$ (the next notebook derives it). The angular momentum is
+to the rate of change of the angular momentum $\mathbf L$ (Notebook 6.2 uses this relation in the dynamic equations). The angular momentum is
 linear in the angular velocity,
 
 $$
@@ -509,7 +509,7 @@ filmstrip([mju.render(model, data, camera=cam), mju.render(model, data, camera=c
 '''),
 
 md(r"""
-**From the tensor to the joint-space mass matrix.** The joint-space inertia $M(q)$ of the next notebooks has a direct meaning for the *last* joint of an arm: when only joint $n$ moves, only link $n$ moves, rotating about its own axis, so
+**From the tensor to the joint-space mass matrix.** The joint-space inertia $M(q)$ of Notebook 6.2 has a direct meaning for the *last* joint of an arm: when only joint $n$ moves, only link $n$ moves, rotating about its own axis, so
 $M_{nn}=\hat{\mathbf a}_n^{\mathsf T}\,{}^{o}I_n\,\hat{\mathbf a}_n$ (plus the **armature**, the reflected rotor inertia, which MuJoCo adds to the diagonal). More generally, $M_{11}$ is the moment of inertia of the **whole arm, frozen in its current pose, about the first joint axis**.
 That statement uses every tool of this notebook: rotate each link's tensor into the base frame, move it to a common point with the parallel-axis theorem and add. The cell below does it for a random pose of the UR5e and for the Dynamixel 2R and compares with the mass matrix MuJoCo reports.
 """),
@@ -666,7 +666,7 @@ md(r"""
 * Adding tensors that are **not about the same point or not in the same axes**. Always shift and rotate first.
 * Forgetting the **sign convention** of the products of inertia (tensor entry $=-\int xy\,dm$) when copying data between a CAD tool, a textbook and a simulator.
 * Confusing MuJoCo's **half-lengths** (`size`) with full side lengths, or reading `body_inertia` as the full tensor: it holds the *principal* moments, in the axes `body_iquat`.
-* Assuming $\mathbf L\parallel\boldsymbol\omega$; this holds only along a principal axis (and is the origin of the gyroscopic term of the next notebook).
+* Assuming $\mathbf L\parallel\boldsymbol\omega$; this holds only along a principal axis.
 * Quoting the diagonal of $M(q)$ as the *link* inertia: it also contains the armature and, except for the last joint, the inertia of every distal link.
 
 ## Exercises
@@ -755,7 +755,7 @@ md(r"""
 * MuJoCo documentation: [computation of inertia from geoms](https://mujoco.readthedocs.io/en/stable/modeling.html#cinertia) and the `inertial` element in the [XML reference](https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-inertial).
 """),
 
-nav(None, None),
+nav(None, ("6.2 Lagrangian and Newton–Euler Dynamics of an Arm", "6.2-lagrangian-and-newton-euler-dynamics.ipynb")),
 ]
 
 if __name__ == "__main__":

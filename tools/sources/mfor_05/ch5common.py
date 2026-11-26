@@ -23,10 +23,7 @@ def V(prefix, source=None):
 NOTEBOOKS = [
     ("5.1", "5.1-velocity-of-rigid-bodies-and-propagation.ipynb", "5.1 Velocity of Rigid Bodies and Velocity Propagation"),
     ("5.2", "5.2-the-manipulator-jacobian.ipynb", "5.2 The Manipulator Jacobian"),
-    ("5.3", "5.3-frames-and-the-analytical-jacobian.ipynb", "5.3 Jacobians in Other Frames and the Analytical Jacobian"),
-    # planned (not yet written): ("5.4", "5.4-singularities-and-manipulability.ipynb", "5.4 Singularities and Manipulability"),
-    # ("5.5", "5.5-statics-and-force-ellipsoids.ipynb", "5.5 Static Forces, Joint Torques and Force Ellipsoids"),
-    # ("5.6", "5.6-redundancy-null-space-and-damped-least-squares.ipynb", "5.6 Redundancy, the Null Space and Damped Least Squares"),
+    ("5.3", "5.3-singularities-manipulability-and-statics.ipynb", "5.3 Singularities, Manipulability and Statics"),
 ]
 
 

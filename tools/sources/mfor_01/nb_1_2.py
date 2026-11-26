@@ -636,7 +636,7 @@ md(r"""
   kinematic examples of Ch. 3.
 * Video: """ + f"{V('Lecture 1 —')}; {V('Lecture 3 —')}." + r"""
 * MuJoCo Menagerie, the source of all six models: <https://github.com/google-deepmind/mujoco_menagerie>.
-* Planned next (not yet written): a notebook on Grübler's formula and degrees of freedom of closed chains, then configuration space and workspace.
+* The following notebooks treat Grübler's formula and the degrees of freedom (1.3), the configuration space (1.4) and the workspace (1.5).
 """),
 
 nav(("1.1 Robots, Links and Joints", "1.1-robots-links-and-joints.ipynb"),

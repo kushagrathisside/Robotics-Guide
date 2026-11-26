@@ -887,7 +887,7 @@ assert np.allclose(Ax, [[0, 1], [0, 0]], atol=1e-5) and np.allclose(Bx.ravel(), 
 
 # 1.1.6
 m3b, d3b = robots.load_robot("ur5e", scene="bare")
-m3b.opt.timestep = 1e-4
+m3b.opt.timestep = 1e-5      # the fast pole is -k_v/J; its discretisation error scales with the timestep (about 5 % at 1e-4 s)
 w3 = m3b.actuator("wrist_3").trnid[0]; dof3 = int(m3b.jnt_dofadr[w3])
 g3 = js.servo_gains(m3b, "wrist_3")
 J3 = js.effective_inertia(m3b, d3b, dof3)

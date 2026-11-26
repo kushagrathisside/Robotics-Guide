@@ -97,7 +97,7 @@ Craig organises the study of IK around three questions, and this chapter follows
 |:--|:--|
 | Does a solution **exist**? | this notebook (workspace, subspace) |
 | How **many** solutions are there? | this notebook (multiplicity) |
-| How do we **compute** them? | closed form: Notebooks 4.2–4.4 (planned); iteratively: Notebooks 4.5–4.6 (planned) |
+| How do we **compute** them? | closed form: Notebook 4.2 (planar arms); numerical solvers are outside the scope of this course |
 
 **A picture of the problem.** The forward map of the planar two-link arm sends the *joint space* — here the square
 $-\pi<\theta_1,\theta_2\le\pi$, which is really a torus because angles wrap — to the *task space*, the plane of tip
@@ -111,7 +111,7 @@ statement that the arm has two solutions there.
 code(r'''
 L1, L2 = 1.0, 0.7
 target = np.array([0.9, 0.8])
-sols = ik.ik_2r(*target, L1, L2)                    # the two solutions (closed form, planned Notebook 4.2)
+sols = ik.ik_2r(*target, L1, L2)                    # the two solutions (closed form, Notebook 4.2)
 
 fig, (axj, axt) = plt.subplots(1, 2, figsize=(11.5, 5.2))
 th1 = np.linspace(-np.pi, np.pi, 400)
@@ -344,7 +344,7 @@ md(r"""
 ($a_i$, $\alpha_i$, $d_i$) are non-zero. The table lists the values met in this course; all are *maximum* numbers
 over the interior of the workspace.
 
-| Arm (what is specified) | Maximum number of solutions | Where treated (planned notebook) |
+| Arm (what is specified) | Maximum number of solutions | Where treated |
 |:--|:--:|:--|
 | planar 2R (position $x,y$) | 2 | 4.2 |
 | planar 3R (pose $x,y,\phi$) | 2 | 4.2 |
@@ -417,7 +417,7 @@ Two words are easily confused.
   ($m=2$) is redundant; a seven-joint arm such as the Franka Emika Panda is redundant for any six-dimensional pose task.
   A redundant arm has **infinitely many** solutions, which form a continuous family called *self-motion*: the joints
   move while the tool stands still. The extra freedom can be spent on avoiding obstacles or joint limits
-  (planned Notebook 4.6 and Chapter 5).
+  (Chapter 5 for the Jacobian).
 * **Dexterity** is the freedom to *orient* the tool at a given point — measured by the dexterous workspace above,
   or by how well-conditioned the Jacobian is (Chapter 5). A redundant arm is usually more dexterous, but the two
   concepts are different: the 3R arm of Section 2 is *not* redundant for a pose task ($m=3$, $n=3$) yet is
@@ -511,7 +511,7 @@ $0.134$ m lateral offset acts on the *wrist point*, not on the tool.
 **Dexterity map.** Reaching a point is only half the story; the tool must usually arrive with a prescribed
 orientation. We estimate the dexterity index of the UR5e at points of the meridian plane: for each point we draw 100
 random tool orientations (uniform on $SO(3)$) and count how many have **at least one** inverse-kinematics solution,
-using the closed-form UR solver `rgkit.ik.ik_ur` (its derivation is planned for Notebook 4.4). (All six joints of the real UR5e turn through
+using the closed-form UR solver `rgkit.ik.ik_ur` (its derivation is beyond the scope of this course). (All six joints of the real UR5e turn through
 $\pm360^\circ$, so every solution modulo $2\pi$ is admissible.) The result is the fraction of orientations that
 the arm can realise at that point.
 """),
@@ -549,7 +549,7 @@ the outer envelope, where the arm is nearly stretched out and only orientations 
 remain, and towards the base axis: the wrist point cannot enter the cylinder of radius $0.134$ m
 about the axis (the lateral offset $d_4$), so only orientations that push the wrist point outwards are possible there.
 As a spot check we take a goal pose, solve it, and hand every solution to MuJoCo: each must reproduce the same
-flange pose. (The derivation behind the solver is planned for Notebook 4.4.)
+flange pose. (The derivation behind the solver is beyond the scope of this course.)
 """),
 
 code(r'''
@@ -575,7 +575,7 @@ valuable precisely because it supplies **all** candidates to choose from:
 2. **Prefer the solution nearest the present configuration**, with larger weights on the large, slow proximal joints
    than on the light wrist joints, so that the motion is short and quick.
 3. **Avoid** solutions that make the arm collide with the workspace or itself (needs a geometric model).
-4. When following a path, **keep to one branch** so that the joints move continuously (planned Notebook 4.2).
+4. When following a path, **keep to one branch** so that the joints move continuously (Notebook 4.2).
 
 The helper functions `ik.within_limits` and `ik.nearest_solution` implement rules 1–2. In the example the two
 solutions of Section 3 are filtered by a limit $0^\circ\le\theta_2\le140^\circ$ and then ranked by distance from the current posture.
@@ -608,7 +608,7 @@ has $r=1.4=L_1+L_2$: on the outer boundary, **one** solution (the stretched arm,
 
 *Solution.* Section 3 obtains $\theta_2=\pm49.88^\circ$ and the matching $\theta_1=21.29^\circ$ (for $\theta_2>0$, elbow down) and
 $56.03^\circ$ (for $\theta_2<0$, elbow up). Substituting into $x=L_1c_1+L_2c_{12}$ and $y=L_1s_1+L_2s_{12}$ returns $(1.0,\ 0.8)$ in both cases.
-(The derivation of these numbers is planned for Notebook 4.2.)
+(Notebook 4.2 derives the closed form of the planar arm; the UR numbers are not derived in this course.)
 
 **Example 4.1.3 — the dexterous workspace of a 3R arm.** For $L=(1.0,\ 0.8,\ 0.5)$ find the dexterous workspace, and the
 range of tool orientations that are *not* available at $\mathbf p=(0.5,\ 0)$.
@@ -820,10 +820,10 @@ md(r"""
 * Video: """ + f"{V('Lecture 3 ')}; {V('2.5 Task space')}; {V('Ch. 6 Inverse')}; {V('Lecture 25 ')}." + r"""
 * MuJoCo Menagerie robot models: [github.com/google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie).
 
-**Planned next:** the closed-form solutions of the planar arms, built on the trigonometric toolbox (Notebook 4.2).
+**Next:** Notebook 4.2 gives the closed-form solutions of the planar arms, with their branches and decoupling.
 """),
 
-nav(None, None),
+nav(None, ("4.2 Closed-Form Inverse Kinematics: Two Links, Branches and Decoupling", "4.2-closed-form-solutions.ipynb")),
 ]
 
 if __name__ == "__main__":

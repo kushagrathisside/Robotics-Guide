@@ -35,7 +35,7 @@ robot models (UR5e, Franka Panda) from MuJoCo Menagerie.
 ## Scope notes
 
 * Covered: everything in Craig Ch. 2 that the course examines, plus angle–axis, quaternions and the exponential map of rotations.
-* **Planned, not yet written:** 2.6 *Screw theory and exponential coordinates of rigid motion* (twists, se(3), adjoint map, wrenches; beyond Craig) and 2.7 *Practice problems with solutions*. Until then, the beyond-the-syllabus sections of 2.3 (twists, exponential coordinates) give a first look, and the worked examples and exercises of 2.1–2.5 are verified by code.
+* **Out of scope under the revised syllabus:** 2.6 *Screw theory and exponential coordinates of rigid motion* (twists, se(3), adjoint map, wrenches; beyond Craig) and 2.7 *Practice problems*. The worked examples and exercises of 2.1–2.5 are verified by code.
 * Not covered here: angular velocity and rotating frames (Chapter 5), the Denavit–Hartenberg convention (Chapter 3).
 
 ## Where the textbooks cover this
