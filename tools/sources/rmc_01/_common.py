@@ -10,10 +10,9 @@ CH_DIR = "RMC/01-control-systems-foundations"
 NB = {
     1: ("1.1 Modelling a Robot Joint", "1.1-modelling-a-robot-joint.ipynb"),
     2: ("1.2 Time Response, Stability and Steady-State Error", "1.2-time-response-stability-and-steady-state-error.ipynb"),
-    3: ("1.3 The Root-Locus Method", "1.3-root-locus.ipynb"),
-    4: ("1.4 Frequency Response and Stability Margins", "1.4-frequency-response-and-stability-margins.ipynb"),
-    5: ("1.5 PID Control", "1.5-pid-control.ipynb"),
-    6: ("1.6 State-Space Design", "1.6-state-space-design.ipynb"),
+    3: ("1.3 The Root-Locus Method, Frequency Response and Margins", "1.3-root-locus.ipynb"),
+    4: ("1.4 PID Control", "1.4-pid-control.ipynb"),
+    5: ("1.5 State-Space Design", "1.5-state-space-design.ipynb"),
 }
 
 

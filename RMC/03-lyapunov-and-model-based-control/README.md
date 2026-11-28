@@ -1,38 +1,25 @@
-# RMC Chapter 3 — Lyapunov Stability and Model-Based Control
+# RMC — Chapter 3: Lyapunov Stability and Model-Based Control
 
-This chapter develops the nonlinear-control toolkit for manipulators: Lyapunov's direct method, LaSalle's invariance
-principle and passivity (3.1), then the two model-based control laws that the theory justifies — PD control with gravity
-compensation (3.2) and computed-torque (inverse-dynamics) control (3.3) — and how they degrade under model error (3.4).
-Primary reading is Craig, *Introduction to Robotics*, Ch. 10; Spong et al., Siciliano et al., Slotine & Li and Khalil are
-parallel reading.
+**Status: complete at reference depth** — three notebooks, following Craig Chapter 10 (sections 10.2, 10.4, 10.5, 10.7).
+The scope follows the revised [syllabus](../../SYLLABUS.md).
+
+This chapter moves from the single joint to the whole manipulator. It introduces Lyapunov's direct method and the
+PD and computed-torque laws that it justifies, and it shows how coupling and model error affect them.
 
 ## Learning path and notebooks
 
 | Notebook | Topics | Time | Prerequisites | Status |
 |:--|:--|:--|:--|:--|
-| [3.1 Lyapunov stability and passivity](3.1-lyapunov-stability.ipynb) | definitions, indirect and direct methods, Lyapunov equation, region of attraction, LaSalle, passivity, UR5e energy balance in MuJoCo | ~3 h | linear stability (RMC Ch. 1), MFoR Ch. 6 | written |
-| 3.2 PD control with gravity compensation | energy-based proof ($\dot V=-\dot q^{\top}K_d\dot q$), skew-symmetry of $\dot M-2C$, steady-state error of PD alone, regulation of a 2R arm and a UR5e | ~3 h | 3.1 | planned |
-| 3.3 Computed-torque control | feedback linearisation, error dynamics $\ddot e+K_v\dot e+K_pe=0$, gain choice, tracking comparison, UR5e in MuJoCo | ~3 h | 3.2 | planned |
-| 3.4 Robustness to model error | parameter error, unmodelled friction, delay, sampling, payload on a UR5e | ~3 h | 3.3 | planned |
-
-## Animation preview
-
-![Damped pendulum, LaSalle](assets/3.1-pendulum-lasalle.gif)
-
-## Library support (tested)
-
-* `rgkit/lyapunov.py` (`tests/test_lyapunov.py`): RK4 integration, Lyapunov equation, region-of-attraction estimate, pendulum field.
-* `rgkit/model_based_control.py` (`tests/test_model_based_control.py`): planar 2R dynamics (M, C, g, regressor), RK4 simulator with
-  sampling/delay/friction, PD, PD+g, independent-joint and computed-torque controllers, and a MuJoCo bridge
-  (`MuJoCoDynamics`, `configure_torque_control`, `simulate_mujoco`). The same controller objects drive the Python model and MuJoCo.
-
-## Not covered (yet)
-
-3.2–3.4 are not yet written. Adaptive and sliding-mode control are in Chapter 4; operational-space control in Chapter 4; force control in Chapter 5.
+| [3.1 Lyapunov stability and passivity](3.1-lyapunov-stability.ipynb) | definitions, direct method, LaSalle's principle, passivity; an energy balance for a pendulum | ~3 h | RMC Chapter 1, MFoR Chapter 6 | ✅ written |
+| [3.2 Computed-torque control of a manipulator](3.2-computed-torque-control.ipynb) | the manipulator equations, PD with gravity compensation and its Lyapunov proof, computed torque and feedback linearisation, the effect of a model error | ~2 h | 3.1 | ✅ written |
+| [3.3 Coupling and practical considerations](3.3-coupling-and-practical-considerations.ipynb) | joint coupling and configuration-dependent inertia, decentralised control versus computed torque at slow and fast motion, friction, actuator limits, sampling | ~2 h | 3.2 and Chapter 2 | ✅ written |
 
 ## Where the textbooks cover this
 
-| Topic | Craig | Spong et al. | Siciliano et al. | Slotine & Li | Khalil |
-|:--|:--|:--|:--|:--|:--|
-| Lyapunov theory | Ch. 10 | App. C | Ch. 8 | Ch. 3–4 | Ch. 4 |
-| PD + gravity compensation, computed torque | Ch. 10 | Ch. 8–9 | Ch. 8 | Ch. 9 | Ch. 13 (feedback linearisation) |
+| Topic | Textbook (chapter level) |
+|:--|:--|
+| Lyapunov stability, LaSalle | Craig, Ch. 10; Slotine & Li, *Applied Nonlinear Control* |
+| PD with gravity compensation; computed torque | Craig, Ch. 10; Spong, Hutchinson & Vidyasagar, Ch. 8 |
+| Coupling and decentralised control | Craig, Ch. 10; Lynch & Park, Ch. 11 |
+
+See the [syllabus](../../SYLLABUS.md) for the full plan and [docs/STYLE_GUIDE.md](../../docs/STYLE_GUIDE.md) for the format.

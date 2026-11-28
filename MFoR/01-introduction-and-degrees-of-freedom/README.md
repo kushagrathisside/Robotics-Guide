@@ -24,8 +24,8 @@ Notebooks 1.3–1.5 are the mathematical core; 1.1–1.2 can be read quickly by 
 | [1.4 Configuration Space](1.4-configuration-space.ipynb) | circle and torus, wrap-around; explicit vs implicit representations; SO(3) as a ball with identified antipodes, double cover by quaternions; C-space of the four-bar (Grashof); holonomic vs non-holonomic constraints, Lie brackets, parallel-parking simulation | 3 h | 1.3 |
 | [1.5 Spaces of a Robot and Its Workspace](1.5-spaces-of-a-robot-and-its-workspace.ipynb) | actuator, joint, task space and workspace; transmissions read from MuJoCo; FK of the 2R as a fold of the torus; the annulus theorem; workspace sampling of the real 2R and UR5e; reachable vs dexterous (planar 3R); redundancy and self-motion on the iiwa 14 | 3 h | 1.4 |
 
-The planned syllabus listed four notebooks; the tour of real robots (1.2) was added as its own notebook, so *Degrees of freedom*,
-*Configuration space* and *Spaces of a robot* of the syllabus are here 1.3, 1.4 and 1.5.
+The original plan listed four notebooks; the tour of real robots (1.2) was added as its own notebook, so *Degrees of freedom*,
+*Configuration space* and *Spaces of a robot* of the plan are here 1.3, 1.4 and 1.5.
 
 ## Previews
 
@@ -45,7 +45,7 @@ The planned syllabus listed four notebooks; the tour of real robots (1.2) was ad
 ## Scope notes (what this chapter does not cover)
 
 * Forward and inverse kinematics are only *previewed* (the 2R arm); Chapters 3 and 4 derive them. Jacobians, singularities and the null-space motion appear here as demonstrations only; Chapter 5 develops them.
-* Topology is treated at the level needed for robotics (circle, torus, SO(3), connected components); the Lie-group structure and screw theory are left to Chapter 2 (2.5–2.6) and Chapter 3.
+* Topology is treated at the level needed for robotics (circle, torus, SO(3), connected components); the Lie-group structure and screw theory are beyond the scope of this course.
 * Non-holonomic *control* (steering a car to a goal) is not treated; only the reachability argument and the Lie-bracket manoeuvre.
 * The workspace of spatial arms is estimated by sampling; exact workspace boundaries and volumes are not derived.
 

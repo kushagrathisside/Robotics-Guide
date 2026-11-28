@@ -1,3 +1,5 @@
+> **Superseded.** The scope of the guide is now set by [SYLLABUS.md](../SYLLABUS.md): Craig's chapters, at reference depth. The table below is the earlier snapshot and is kept for history.
+
 # Status snapshot
 
 `python tools/check_notebooks.py` gives the live truth. At the time of this snapshot (one chapter finished, others stopped part-way
