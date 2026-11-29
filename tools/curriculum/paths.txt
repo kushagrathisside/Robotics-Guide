@@ -1,0 +1,24 @@
+@path MFoR | Mathematical Foundations of Robotics
+The course of the same name at IIIT Allahabad, following Craig, *Introduction to Robotics*, Chapters 1 to 8 and 12 to 13.
+Revise the [mathematics primer](../01-foundations/01-mathematics-for-robotics/primer/README.md) first.
+item: 6.1 | 6.2 | 6.3 | 6.4 | 6.5 | 7.1 | 15.1 | 4.10 | 28.2
+
+@path RMC | Robot Motion Control
+The control course, following Craig Chapters 9 to 11. It assumes the MFoR path up to dynamics.
+item: 8.1 | 9.1 | 10.2 | 9.2 | 9.3 | 9.4 | 9.5 | 27.8 | 11.2 | 12.11
+
+@path Beginner | First course in robotics
+For a student meeting robotics for the first time. Take the chapters in this order.
+item: 1.1 | 6.1 | 2.2 | 6.2 | 6.3 | 3.4 | 8.1 | 9.1 | 12.1 | 22.1 | 15.3
+
+@path Autonomy | Mobile autonomy and drones
+From estimation to a robot that navigates or flies by itself.
+item: 13.2 | 13.3 | 13.4 | 14.1 | 14.2 | 14.4 | 15.3 | 15.5 | 22.4 | 23.2 | 23.3 | 23.5 | 14.6
+
+@path Embodied-AI | Learning and foundation models
+From machine learning to vision-language-action models.
+item: 18.3 | 18.5 | 18.6 | 19.1 | 19.4 | 19.5 | 19.7 | 19.8 | 19.10 | 20.2 | 20.4 | 20.5 | 20.6
+
+@path GATE-RA | GATE Robotics and Automation
+Chapters that match the GATE 2027 RA syllabus, section by section. Check the official syllabus before relying on this map.
+item: 1.1 | 1.3 | 1.4 | 1.6 | 3.1 | 3.3 | 3.4 | 3.5 | 3.7 | 4.1 | 2.2 | 2.4 | 6.1 | 6.2 | 6.3 | 28.1 | 28.4 | 28.5 | 28.7 | 3.2 | 3.8 | 3.10 | 7.7 | 8.1 | 8.3 | 4.2 | 4.6 | 4.5 | 4.8

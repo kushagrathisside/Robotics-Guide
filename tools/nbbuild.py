@@ -66,12 +66,28 @@ def header(course, chapter, section, title, path, rows, abstract):
 """)
 
 
-def nav(prev=None, nxt=None, index="README.md"):
+def nav(prev=None, nxt=None, index="../README.md"):
     parts = []
     parts.append(f"[← {prev[0]}]({prev[1]})" if prev else "")
-    parts.append(f"[Chapter contents]({index})")
+    parts.append(f"[Subject contents]({index})")
     parts.append(f"[{nxt[0]} →]({nxt[1]})" if nxt else "")
     return md("---\n\n" + " &nbsp;·&nbsp; ".join(p for p in parts if p))
+
+
+def nav_for(notebook_id):
+    """Navigation cell for a notebook, using the order of its subject in the curriculum."""
+    from tools.curriculum import model
+    subject = next(s for s in model.subjects() if s.num == int(notebook_id.split(".")[0]))
+    order = subject.notebooks
+    here = next(i for i, n in enumerate(order) if n.id == notebook_id)
+    base = os.path.dirname(order[here].path)
+
+    def link(n):
+        return (f"{n.id} {n.title}", os.path.relpath(n.path, base)) if n is not None and n.exists else None
+
+    before = [n for n in order[:here] if n.exists]
+    after = [n for n in order[here + 1:] if n.exists]
+    return nav(link(before[-1] if before else None), link(after[0] if after else None))
 
 
 def shrink_png(b64):

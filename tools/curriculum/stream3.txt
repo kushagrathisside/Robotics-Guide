@@ -1,0 +1,133 @@
+@stream 3 | Perception and Estimation | 03-perception-and-estimation
+How a robot turns sensor data into knowledge of itself and its surroundings.
+
+@subject 12 | Computer Vision and 3D Perception | computer-vision-and-3d-perception | C | 1
+about: Images and range data to geometry and objects, with the camera models robotics depends on.
+book: R. Szeliski, *Computer Vision: Algorithms and Applications*, 2nd ed. | https://szeliski.org/Book
+book: R. Hartley and A. Zisserman, *Multiple View Geometry in Computer Vision*, 2nd ed.
+book: P. Corke, *Robotics, Vision and Control*, vision chapters | https://link.springer.com/book/10.1007/978-3-031-06469-2
+course: MIT Robotic Manipulation, perception chapters | https://manipulation.mit.edu/
+video: S. Nayar, First Principles of Computer Vision | https://fpcv.cs.columbia.edu/about
+
+== 1 | Image formation and camera models | U | Szeliski; Hartley and Zisserman
+topics: pinhole model; intrinsics and extrinsics; lens distortion; photometry and colour
+nb: Camera geometry
+== 2 | Camera calibration | U | Szeliski
+topics: homographies; planar-target calibration; reprojection error; hand-eye calibration
+nb: Calibrating a camera
+== 3 | Image processing and features | U | Szeliski
+topics: filtering; edges and corners; descriptors; matching; RANSAC
+nb: Features and robust matching
+== 4 | Two-view geometry | G | Hartley and Zisserman
+topics: epipolar geometry; essential and fundamental matrices; pose from correspondences; triangulation
+nb: Epipolar geometry
+== 5 | Multi-view reconstruction | G | Hartley and Zisserman
+topics: perspective-n-point; structure from motion; bundle adjustment
+nb: Structure from motion
+== 6 | Depth, stereo and point clouds | G | Szeliski
+topics: stereo matching; depth sensors; registration with ICP; surface representations
+nb: Depth and point-cloud processing
+== 7 | Detection and segmentation | G | Szeliski
+topics: convolutional and transformer detectors; instance and semantic segmentation; metrics
+nb: Detecting and segmenting objects
+== 8 | Object pose estimation | G | MIT Manipulation
+topics: model-based registration; learned pose; category-level and unseen objects
+nb: Six-degree-of-freedom pose
+== 9 | Motion and tracking | G | Szeliski
+topics: optical flow; feature tracking; multi-object tracking
+nb: Optical flow and tracking
+== 10 | Neural fields and Gaussian splatting | G | research papers
+topics: radiance fields; signed-distance fields; 3D Gaussian splatting
+nb: Neural scene representations
+== 11 | Visual servoing | G | Corke; Chaumette and Hutchinson
+topics: image-based and position-based schemes; interaction matrix; stability
+nb: Visual servoing
+== 12 | Research frontiers | R | survey papers
+topics: vision foundation models; open-vocabulary 3D understanding; event-based vision
+nb: Open problems in robot vision
+
+@subject 13 | State Estimation and Sensor Fusion | state-estimation-and-sensor-fusion | C | 1
+about: Estimating state and uncertainty from noisy measurements.
+book: T. Barfoot, *State Estimation for Robotics*, 2nd ed. | https://asrl.utias.utoronto.ca/~tdb/
+book: S. Thrun, W. Burgard and D. Fox, *Probabilistic Robotics*
+book: D. Simon, *Optimal State Estimation*
+book: S. Särkkä, *Bayesian Filtering and Smoothing*
+course: Stanford CS237A | https://stanfordasl.github.io/PoRA-I/aa274a_aut2526/Syllabus_AA274A__2025_.pdf
+video: C. Stachniss, lecture videos | https://www.informatik.uni-freiburg.de/~stachnis/videos.html
+
+== 1 | Probability and Gaussian estimation | U | Barfoot
+topics: Bayes rule; Gaussian conditioning; least squares as maximum likelihood; covariance
+nb: Gaussian estimation
+== 2 | The recursive Bayes filter | G | Thrun et al.
+topics: Markov assumption; prediction and correction; histogram filters
+nb: Bayes filtering
+== 3 | The Kalman filter | U | Simon
+topics: derivation; consistency; steady state; observability
+nb: The Kalman filter
+== 4 | Nonlinear filtering | G | Barfoot; Särkkä
+topics: extended, iterated, unscented and cubature filters; failure modes
+nb: EKF and UKF
+== 5 | Particle filters | G | Thrun et al.
+topics: importance sampling; resampling; adaptive particle counts
+nb: Particle filtering
+== 6 | Inertial navigation | G | Barfoot
+topics: IMU error models; strapdown integration; GNSS fusion; error-state filtering
+nb: Inertial and GNSS fusion
+== 7 | Batch estimation and factor graphs | G | Barfoot; Dellaert and Kaess
+topics: maximum a posteriori; sparsity; incremental smoothing; preintegration
+nb: Factor graphs and smoothing
+== 8 | Estimation on manifolds | G | Solà et al.; Barfoot
+topics: rotations and poses; invariant filtering; on-manifold optimisation
+nb: Estimating poses on Lie groups
+== 9 | Robustness and consistency | G | Barfoot
+topics: outliers and robust costs; data association; NEES and NIS tests
+nb: Robust and consistent estimation
+== 10 | Sensor-suite calibration | G | research papers
+topics: extrinsic and temporal calibration; observability of calibration
+nb: Calibrating multiple sensors
+== 11 | Research frontiers | R | survey papers
+topics: certifiably optimal estimation; learned measurement models; differentiable filters
+nb: Open problems in estimation
+
+@subject 14 | Localisation, Mapping and SLAM | localisation-mapping-and-slam | A | 12, 13
+about: Building a map and locating the robot in it, from filters to spatial AI.
+book: L. Carlone et al. (eds.), *SLAM Handbook* | https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release
+book: S. Thrun, W. Burgard and D. Fox, *Probabilistic Robotics*
+book: X. Gao and T. Zhang, *Introduction to Visual SLAM*
+book: C. Cadena et al., Past, present and future of SLAM (T-RO, 2016)
+course: MIT 16.485, Visual Navigation for Autonomous Vehicles | https://vnav.mit.edu/
+video: C. Stachniss, lecture videos | https://www.informatik.uni-freiburg.de/~stachnis/videos.html
+
+== 1 | The SLAM problem and maps | U | Thrun et al.
+topics: front end and back end; occupancy, feature, topological and signed-distance maps
+nb: Maps and the SLAM problem
+== 2 | Localisation | G | Thrun et al.
+topics: odometry; EKF localisation; Monte Carlo localisation; kidnapped robot
+nb: Localising in a known map
+== 3 | Filter-based SLAM | G | Thrun et al.
+topics: EKF SLAM; correlations; FastSLAM
+nb: Filtering SLAM
+== 4 | Graph-based SLAM | G | SLAM Handbook
+topics: pose graphs; sparse solvers; robust back ends
+nb: Pose-graph optimisation
+== 5 | Visual odometry | G | Gao and Zhang
+topics: feature-based and direct methods; keyframes; scale
+nb: Visual odometry
+== 6 | Visual-inertial odometry | G | SLAM Handbook
+topics: preintegration; initialisation; filtering and smoothing designs
+nb: Visual-inertial odometry
+== 7 | LiDAR odometry and mapping | G | SLAM Handbook
+topics: scan matching; feature and surfel methods; LiDAR-inertial systems
+nb: LiDAR SLAM
+== 8 | Place recognition and loop closure | G | SLAM Handbook
+topics: descriptors; bag of words; learned retrieval; verification
+nb: Loop closure
+== 9 | Dense and semantic mapping | G | SLAM Handbook
+topics: volumetric fusion; meshes; object and scene-graph maps
+nb: Dense and semantic maps
+== 10 | Neural and splatting SLAM | R | research papers
+topics: implicit and Gaussian-splatting maps; spatial foundation models
+nb: SLAM with learned representations
+== 11 | Active and multi-robot SLAM | R | research papers
+topics: exploration; information gain; distributed and cooperative SLAM
+nb: Active and collaborative SLAM

@@ -59,6 +59,46 @@ ROBOTS = {
 }
 
 
+def _add(name, folder, robot, title, maker, licence, scene="scene.xml"):
+    ROBOTS[name] = dict(robot=robot, dir=folder, scene=scene, title=title, maker=maker, licence=licence)
+
+
+# aerial
+_add("skydio_x2", "skydio_x2", "x2.xml", "Skydio X2 quadrotor", "Skydio", "Apache-2.0")
+_add("crazyflie2", "bitcraze_crazyflie_2", "cf2.xml", "Bitcraze Crazyflie 2 nano-quadrotor", "Bitcraze", "MIT")
+# quadrupeds, bipeds and humanoids
+_add("go2", "unitree_go2", "go2.xml", "Unitree Go2 quadruped", "Unitree Robotics", "BSD (see model LICENSE)")
+_add("anymal_c", "anybotics_anymal_c", "anymal_c.xml", "ANYbotics ANYmal C quadruped", "ANYbotics", "BSD (see model LICENSE)")
+_add("spot", "boston_dynamics_spot", "spot.xml", "Boston Dynamics Spot", "Boston Dynamics", "BSD (see model LICENSE)")
+_add("cassie", "agility_cassie", "cassie.xml", "Agility Cassie biped", "Agility Robotics", "MIT")
+_add("g1", "unitree_g1", "g1.xml", "Unitree G1 humanoid", "Unitree Robotics", "BSD (see model LICENSE)")
+_add("h1", "unitree_h1", "h1.xml", "Unitree H1 humanoid", "Unitree Robotics", "BSD (see model LICENSE)")
+_add("apollo", "apptronik_apollo", "apptronik_apollo.xml", "Apptronik Apollo humanoid", "Apptronik", "Apache-2.0")
+_add("berkeley_humanoid", "berkeley_humanoid", "berkeley_humanoid.xml", "Berkeley Humanoid", "UC Berkeley", "BSD (see model LICENSE)")
+# mobile manipulators and mobile bases
+_add("stretch3", "hello_robot_stretch_3", "stretch.xml", "Hello Robot Stretch 3", "Hello Robot", "Apache-2.0")
+_add("tiago", "pal_tiago", "tiago.xml", "PAL TIAGo", "PAL Robotics", "Apache-2.0", scene="scene_position.xml")
+_add("tidybot", "stanford_tidybot", "tidybot.xml", "Stanford TidyBot", "Stanford University", "MIT")
+_add("google_robot", "google_robot", "robot.xml", "Google Robot", "Google", "Apache-2.0")
+_add("soccer_kit", "robot_soccer_kit", "robot_soccer_kit.xml", "Robot Soccer Kit omnidirectional robot", "Rhoban", "MIT")
+# hands and grippers
+_add("shadow_hand", "shadow_hand", "right_hand.xml", "Shadow Dexterous Hand", "Shadow Robot Company", "Apache-2.0",
+     scene="scene_right.xml")
+_add("leap_hand", "leap_hand", "right_hand.xml", "LEAP Hand", "Carnegie Mellon University", "MIT", scene="scene_right.xml")
+_add("allegro", "wonik_allegro", "right_hand.xml", "Wonik Allegro Hand", "Wonik Robotics", "BSD (see model LICENSE)",
+     scene="scene_right.xml")
+_add("robotiq_2f85", "robotiq_2f85", "2f85.xml", "Robotiq 2F-85 gripper", "Robotiq", "BSD (see model LICENSE)")
+# teleoperation and data-collection arms, industrial arms
+_add("aloha", "aloha", "aloha.xml", "ALOHA bimanual platform", "Google DeepMind and Stanford", "BSD (see model LICENSE)")
+_add("so101", "robotstudio_so101", "so101.xml", "SO-101 low-cost arm", "The Robot Studio", "Apache-2.0")
+_add("ur10e", "universal_robots_ur10e", "ur10e.xml", "Universal Robots UR10e", "Universal Robots", "BSD (see model LICENSE)")
+_add("crx5ia", "fanuc_crx5ia", "crx5ia.xml", "FANUC CRX-5iA collaborative arm", "FANUC", "Apache-2.0")
+# soft, biological and biomechanical models
+_add("fruitfly", "flybody", "fruitfly.xml", "flybody fruit fly", "Google DeepMind and HHMI Janelia", "Apache-2.0")
+_add("softfoot", "iit_softfoot", "softfoot.xml", "IIT SoftFoot", "Istituto Italiano di Tecnologia", "BSD (see model LICENSE)")
+_add("ms_human", "ms_human_700", "MS-Human-700.xml", "MS-Human-700 musculoskeletal human", "MS-Human-700 authors", "Apache-2.0")
+
+
 def cache_dir() -> Path:
     """Directory in which downloaded models are stored."""
     env = os.environ.get("RG_CACHE")
@@ -145,6 +185,11 @@ def fetch(name: str, verbose: bool = True) -> Path:
         done.add(p)
         rel = p.relative_to(root).as_posix()
         if not p.exists() and not _download(rel, p, repo, sha):
+            # a compiler ``assetdir`` set in one XML also applies to files named in the XMLs it is merged with
+            fallback = p.parent / "assets" / p.name
+            if p.suffix.lower() != ".xml" and (fallback.exists()
+                                               or _download(fallback.relative_to(root).as_posix(), fallback, repo, sha)):
+                continue
             raise FileNotFoundError(f"{rel} not found in {repo}@{sha[:8]}")
         if p.suffix.lower() == ".xml":
             for q, kind in _referenced_files(p):

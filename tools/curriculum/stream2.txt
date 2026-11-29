@@ -1,0 +1,275 @@
+@stream 2 | Mechanics and Control | 02-mechanics-and-control
+How robots move, what forces that takes, and how to make the motion follow commands.
+
+@subject 6 | Robot Kinematics | robot-kinematics | C | 1
+about: The geometry of robot motion: configuration, frames, forward and inverse maps, velocities and static forces. Notation follows Craig.
+robot: 2r, ur5e, panda, iiwa14, sawyer, baxter, op3
+book: J. J. Craig, *Introduction to Robotics*, 4th ed. (primary for chapters 1 to 5)
+book: K. M. Lynch and F. C. Park, *Modern Robotics* | https://hades.mech.northwestern.edu/images/2/25/MR-v2.pdf
+book: M. Spong, S. Hutchinson and M. Vidyasagar, *Robot Modeling and Control*, 2nd ed. | https://www.wiley.com/en-us/Robot+Modeling+and+Control,+2nd+Edition-p-9781119524045
+book: B. Siciliano et al., *Robotics: Modelling, Planning and Control* | https://link.springer.com/book/10.1007/978-1-84628-642-1
+book: P. Corke, *Robotics, Vision and Control*, 3rd ed. | https://link.springer.com/book/10.1007/978-3-031-06469-2
+course: Northwestern ME 449 | https://hades.mech.northwestern.edu/index.php/ME_449_Robotic_Manipulation
+course: NPTEL, Robotics (IIT Kharagpur) | https://nptel.ac.in/courses/112105249
+course: NPTEL, Robotics: Basics and Selected Advanced Concepts (IISc) | https://nptel.ac.in/courses/112108298
+video: Modern Robotics videos | https://www.youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx
+video: Prof. G. C. Nandi, Mathematical Foundation of Robotics | https://youtube.com/playlist?list=PLFWlHcAOSQboRkC6DtxKIqXmErq0oc7S3
+video: Sapienza Robotics 1 (A. De Luca) | https://www.youtube.com/playlist?list=PLAQopGWlIcyaqDBW1zSKx7lHfVcOmWSWt
+video: ThatsEngineering, Robotics | https://youtube.com/playlist?list=PLZaGkBteQK3HQFSWDM7-yRQWTd86DeDIY
+
+== 1 | Robots, joints and configuration space | U | Craig 1; Lynch and Park 2
+topics: links and lower pairs; open and closed chains; Grübler's formula; configuration-space topology; holonomic and nonholonomic constraints; joint, task and work spaces
+nb: Robots, links and joints <= MFoR/01-introduction-and-degrees-of-freedom/1.1-robots-links-and-joints.ipynb
+nb: A tour of real robots <= MFoR/01-introduction-and-degrees-of-freedom/1.2-a-tour-of-real-robots.ipynb
+nb: Degrees of freedom and Grübler's formula <= MFoR/01-introduction-and-degrees-of-freedom/1.3-degrees-of-freedom-and-grublers-formula.ipynb
+nb: Configuration space <= MFoR/01-introduction-and-degrees-of-freedom/1.4-configuration-space.ipynb
+nb: Spaces of a robot and its workspace <= MFoR/01-introduction-and-degrees-of-freedom/1.5-spaces-of-a-robot-and-its-workspace.ipynb
+== 2 | Spatial descriptions and transformations | U | Craig 2; Lynch and Park 3
+topics: rotation matrices; mappings and operators; homogeneous transforms; fixed and Euler angles; angle-axis; unit quaternions
+nb: Positions, orientations and frames <= MFoR/02-spatial-descriptions-and-transformations/2.1-positions-orientations-and-frames.ipynb
+nb: Mappings and operators <= MFoR/02-spatial-descriptions-and-transformations/2.2-mappings-and-operators.ipynb
+nb: Homogeneous transformations <= MFoR/02-spatial-descriptions-and-transformations/2.3-homogeneous-transformations.ipynb
+nb: Fixed angles and Euler angles <= MFoR/02-spatial-descriptions-and-transformations/2.4-fixed-angles-and-euler-angles.ipynb
+nb: Angle-axis and quaternions <= MFoR/02-spatial-descriptions-and-transformations/2.5-angle-axis-and-quaternions.ipynb
+== 3 | Forward kinematics | U | Craig 3; Spong 3
+topics: Denavit-Hartenberg parameters, modified and standard; frame assignment; link transforms; common arm geometries; industrial arms; standard frames
+nb: Link parameters and frame assignment <= MFoR/03-forward-kinematics/3.1-link-parameters-and-frame-assignment.ipynb
+nb: Worked manipulators <= MFoR/03-forward-kinematics/3.2-worked-manipulators.ipynb !rewrite
+nb: One industrial arm <= MFoR/03-forward-kinematics/3.3-one-industrial-arm.ipynb !rewrite
+== 4 | Inverse kinematics | G | Craig 4; Lynch and Park 6
+topics: solvability and multiplicity; algebraic and geometric solutions; Pieper decoupling; numerical methods; damped least squares; repeatability and accuracy
+nb: Solvability <= MFoR/04-inverse-kinematics/4.1-solvability.ipynb
+nb: Closed-form solutions <= MFoR/04-inverse-kinematics/4.2-closed-form-solutions.ipynb !rewrite
+nb: Numerical inverse kinematics
+== 5 | Velocity kinematics, Jacobians and statics | G | Craig 5; Lynch and Park 5
+topics: velocity propagation; geometric and analytical Jacobians; singularities; manipulability; static force propagation; force-velocity duality
+nb: Velocity of rigid bodies and propagation <= MFoR/05-velocity-kinematics-and-statics/5.1-velocity-of-rigid-bodies-and-propagation.ipynb
+nb: The manipulator Jacobian <= MFoR/05-velocity-kinematics-and-statics/5.2-the-manipulator-jacobian.ipynb
+nb: Singularities, manipulability and statics <= MFoR/05-velocity-kinematics-and-statics/5.3-singularities-manipulability-and-statics.ipynb !rewrite
+== 6 | Redundancy and differential inverse kinematics | G | Siciliano et al. 3
+topics: null space; pseudoinverse and weighted solutions; task priority; joint-limit and obstacle objectives; quadratic-programming inverse kinematics
+nb: Redundancy resolution
+== 7 | Screw theory and the product of exponentials | G | Lynch and Park 3 to 5; Murray, Li and Sastry
+topics: twists and wrenches; exponential coordinates; space and body forms; screw Jacobians; Paden-Kahan subproblems
+nb: Twists, screws and wrenches
+nb: The product of exponentials
+== 8 | Parallel and closed-chain mechanisms | G | Lynch and Park 7; Merlet
+topics: loop-closure equations; Stewart and delta platforms; parallel-robot singularities; workspace
+nb: Kinematics of parallel robots
+== 9 | Calibration and accuracy | G | Siciliano et al. 2
+topics: error sources; parameter identification; measurement design; hand-eye calibration
+nb: Kinematic calibration
+== 10 | Research frontiers | R | survey papers
+topics: certifiable and global inverse kinematics; distance-geometry methods; batched GPU kinematics; learned inverse maps
+nb: Open problems in kinematics
+
+@subject 7 | Robot Dynamics | robot-dynamics | C | 6
+about: The relation between forces and motion for arms, floating-base robots and contact.
+robot: 2r, ur5e, panda
+book: J. J. Craig, *Introduction to Robotics*, Chapter 6
+book: R. Featherstone, *Rigid Body Dynamics Algorithms*
+book: K. M. Lynch and F. C. Park, *Modern Robotics*, Chapter 8
+book: W. Khalil and E. Dombre, *Modeling, Identification and Control of Robots*
+book: ETH Zurich, Robot Dynamics lecture notes (2017) | https://ethz.ch/content/dam/ethz/special-interest/mavt/robotics-n-intelligent-systems/rsl-dam/documents/RobotDynamics2017/RD_HS2017script.pdf
+course: CMU 16-715, Advanced Robot Dynamics and Simulation | https://www.andrew.cmu.edu/user/amj1/classes/robotdynamics.html
+
+== 1 | Mass properties and equations of motion | U | Craig 6
+topics: inertia tensor; parallel-axis theorem; Lagrangian formulation; Newton-Euler recursion; structure and properties of the equations
+nb: Mass distribution and the inertia tensor <= MFoR/06-manipulator-dynamics/6.1-mass-distribution-and-the-inertia-tensor.ipynb
+nb: Lagrangian and Newton-Euler dynamics <= MFoR/06-manipulator-dynamics/6.2-lagrangian-and-newton-euler-dynamics.ipynb !rewrite
+== 2 | Recursive algorithms | G | Featherstone
+topics: recursive Newton-Euler; composite rigid body; articulated body; complexity
+nb: Recursive dynamics algorithms
+== 3 | Spatial vector algebra | G | Featherstone; Lynch and Park 8
+topics: spatial velocity and force; spatial inertia; coordinate transforms; compact derivations
+nb: Spatial algebra
+== 4 | Task-space and constrained dynamics | G | Craig 6; Lynch and Park 8
+topics: operational-space inertia; holonomic constraints; Lagrange multipliers; projected dynamics
+nb: Task-space and constrained dynamics
+== 5 | Friction, actuators and flexibility | G | Khalil and Dombre
+topics: friction models; rotor inertia and transmissions; elastic joints; flexible links
+nb: Non-ideal effects in robot dynamics
+== 6 | Dynamic identification | G | Khalil and Dombre
+topics: linearity in parameters; base parameters; exciting trajectories; physical consistency
+nb: Identifying a dynamic model
+== 7 | Floating-base dynamics | G | ETH notes
+topics: unactuated base; centroidal momentum; contact constraints
+nb: Floating-base systems
+== 8 | Contact and impact | G | CMU 16-715
+topics: unilateral constraints; friction cones; impact laws; hybrid dynamics; time stepping
+nb: Dynamics with contact
+== 9 | Forward dynamics and simulation | U | Craig 6
+topics: forward dynamics; explicit and implicit integrators; energy checks
+nb: Simulating a manipulator
+== 10 | Research frontiers | R | survey papers
+topics: differentiable dynamics; structured learned models; deformable and granular interaction
+nb: Open problems in robot dynamics
+
+@subject 8 | Control Systems | control-systems | C | 1
+about: Feedback theory for single and multi-variable linear systems, from transfer functions to robust control.
+book: K. Ogata, *Modern Control Engineering*, 5th ed. | https://www.pearson.com/en-us/subject-catalog/p/modern-control-engineering/P200000003713/9780136156734
+book: N. Nise, *Control Systems Engineering*
+book: K. J. Åström and R. Murray, *Feedback Systems*, 2nd ed. | https://fbsbook.org
+book: G. Franklin, J. D. Powell and A. Emami-Naeini, *Feedback Control of Dynamic Systems*
+book: L. Ljung, *System Identification: Theory for the User*
+course: NPTEL, Control Engineering for Robotics (IIT Guwahati), listed for 2026
+video: Brian Douglas, control system lectures | https://www.youtube.com/user/ControlLectures/playlists
+video: Steve Brunton, Control Bootcamp overview | https://www.youtube.com/watch?v=Pi7l8mMjYVE
+
+== 1 | Feedback foundations | U | Ogata; Nise; Craig 9
+topics: modelling and transfer functions; time response and stability; Routh-Hurwitz; root locus and Bode; PID; state-space design
+nb: Modelling a robot joint <= RMC/01-control-systems-foundations/1.1-modelling-a-robot-joint.ipynb
+nb: Time response, stability and steady-state error <= RMC/01-control-systems-foundations/1.2-time-response-stability-and-steady-state-error.ipynb
+nb: Root locus, frequency response and margins <= RMC/01-control-systems-foundations/1.3-root-locus.ipynb
+nb: PID control <= RMC/01-control-systems-foundations/1.4-pid-control.ipynb
+nb: State-space design <= RMC/01-control-systems-foundations/1.5-state-space-design.ipynb
+== 2 | Interconnections and sensitivity | U | Ogata; Åström and Murray
+topics: block-diagram algebra; signal-flow graphs and Mason's formula; sensitivity functions; disturbance and noise paths
+nb: Signal-flow graphs and sensitivity
+== 3 | Compensator design | U | Nise
+topics: lead, lag and lead-lag compensators by root locus and by frequency response
+nb: Lead and lag compensation
+== 4 | Loop shaping and fundamental limits | G | Åström and Murray
+topics: bandwidth and robustness; Bode integral; right-half-plane zeros and delays
+nb: Loop shaping and performance limits
+== 5 | Digital control | U | Franklin et al.
+topics: sampling and holds; Z transform; discretisation; pole mapping; quantisation and delay
+nb: Discrete-time control
+== 6 | State-space theory | G | Åström and Murray
+topics: canonical forms; Kalman decomposition; observers and separation; multi-variable systems
+nb: Structure of linear systems
+== 7 | System identification | G | Ljung
+topics: input design; least squares and prediction error; frequency-domain fitting; validation
+nb: Identifying a plant from data
+== 8 | Robust control | G | Åström and Murray; Zhou and Doyle
+topics: model uncertainty; small-gain theorem; H-infinity and mu analysis
+nb: Robustness and H-infinity ideas
+== 9 | Research frontiers | R | survey papers
+topics: data-driven control; guarantees for learned controllers; networked control
+nb: Data-driven control
+
+@subject 9 | Robot Motion and Force Control | motion-and-force-control | C | 7, 8
+about: Controllers for manipulators in free space and in contact.
+robot: 2r, ur5e, panda
+book: J. J. Craig, *Introduction to Robotics*, Chapters 9 to 11
+book: B. Siciliano et al., *Robotics: Modelling, Planning and Control*, Chapters 8 and 9
+book: M. Spong, S. Hutchinson and M. Vidyasagar, *Robot Modeling and Control*
+book: F. Lewis, D. Dawson and C. Abdallah, *Robot Manipulator Control* | https://www.routledge.com/Robot-Manipulator-Control-Theory-and-Practice/Lewis-Dawson-Abdallah/p/book/9780824740726
+course: Sapienza Robotics 2 (A. De Luca) | https://www.diag.uniroma1.it/deluca/rob2_en.php
+course: NPTEL, Mechanics and Control of Robotic Manipulators (IIT Palakkad) | https://nptel.ac.in/courses/112106304
+course: Politecnico di Milano, Control of Industrial Robots | https://rocco.faculty.polimi.it/cir/index.html
+video: Sapienza Robotics 2 lectures | https://www.youtube.com/playlist?list=PLAQopGWlIcya6LnIF83QlJTqvpYmJXnDm
+video: Stanford CS223A (O. Khatib) | https://www.youtube.com/playlist?list=PL65CC0384A1798ADF
+
+== 1 | Independent-joint control | U | Craig 9
+topics: single-joint model; set-point and trajectory control; disturbance rejection; control-law partitioning; sampling; industrial controller structure
+nb: The single-joint model <= RMC/02-independent-joint-control/2.1-the-single-joint-model.ipynb
+nb: Set-point control <= RMC/02-independent-joint-control/2.2-set-point-control.ipynb !rewrite
+nb: Trajectory following <= RMC/02-independent-joint-control/2.3-trajectory-following.ipynb !rewrite
+nb: Digital implementation and industrial architecture <= RMC/02-independent-joint-control/2.4-digital-implementation-and-industrial-architecture.ipynb !rewrite
+== 2 | Model-based motion control | G | Craig 10; Siciliano et al. 8
+topics: PD with gravity compensation; computed torque; coupling; effect of model error; practical limits
+nb: Computed-torque control <= RMC/03-lyapunov-and-model-based-control/3.2-computed-torque-control.ipynb !rewrite
+nb: Coupling and practical considerations <= RMC/03-lyapunov-and-model-based-control/3.3-coupling-and-practical-considerations.ipynb !rewrite
+== 3 | Operational-space control | G | Khatib; Siciliano et al. 8
+topics: task-space dynamics and control; Jacobian-transpose laws; redundancy and null-space control
+nb: Operational-space control <= RMC/04-cartesian-and-adaptive-control/4.1-operational-space-control.ipynb !rewrite
+nb: Null-space control of redundant arms
+== 4 | Adaptive and robust manipulator control | G | Slotine and Li; Spong
+topics: linear parametrisation; Slotine-Li adaptation; sliding mode and Lyapunov redesign
+nb: Adaptive control <= RMC/04-cartesian-and-adaptive-control/4.2-adaptive-control.ipynb !rewrite
+nb: Robust control of manipulators
+== 5 | Force and hybrid control | G | Craig 11
+topics: natural and artificial constraints; force loops; hybrid position-force control; industrial practice
+nb: Constrained motion and force control <= RMC/05-force-and-hybrid-control/5.1-constrained-motion-and-force-control.ipynb !rewrite
+nb: Hybrid position-force control <= RMC/05-force-and-hybrid-control/5.2-hybrid-position-force-control.ipynb !rewrite
+== 6 | Impedance and admittance control | G | Siciliano et al. 9
+topics: compliance; impedance and admittance laws; contact stability; passivity
+nb: Impedance and admittance control
+== 7 | Joint torque control and elasticity | G | handbook chapters
+topics: torque loops; series-elastic joints; flexible-joint control; collision detection
+nb: Torque control and elastic joints
+== 8 | Research frontiers | R | survey papers
+topics: variable impedance; learning for manipulator control; certified safe controllers
+nb: Open problems in manipulator control
+
+@subject 10 | Nonlinear and Underactuated Control | nonlinear-and-underactuated-control | A | 7, 8
+about: Analysis and design for systems where linear methods and full actuation do not hold.
+book: J.-J. Slotine and W. Li, *Applied Nonlinear Control*
+book: H. Khalil, *Nonlinear Systems*, 3rd ed. | https://www.egr.msu.edu/~khalil/NonlinearSystems/
+book: R. Tedrake, *Underactuated Robotics* | https://underactuated.mit.edu/
+book: A. Ames et al., Control barrier functions: theory and applications (2019)
+course: MIT Underactuated Robotics | https://underactuated.mit.edu/
+video: MIT Underactuated Robotics, example lecture | https://www.youtube.com/watch?v=pZ5-yS4X0wg
+
+== 1 | Nonlinear behaviour and the phase plane | U | Slotine and Li 2
+topics: equilibria; limit cycles; bifurcations; phase portraits
+nb: Phase-plane analysis
+== 2 | Lyapunov stability | G | Slotine and Li 3; Khalil 4
+topics: definitions; direct and indirect methods; LaSalle; region of attraction; passivity of mechanical systems
+nb: Lyapunov stability <= RMC/03-lyapunov-and-model-based-control/3.1-lyapunov-stability.ipynb
+== 3 | Passivity and dissipativity | G | Khalil 6
+topics: passive systems; interconnection theorems; energy shaping and damping injection
+nb: Passivity-based control
+== 4 | Feedback linearisation | G | Slotine and Li 6; Khalil 13
+topics: relative degree; input-output and full-state linearisation; zero dynamics
+nb: Feedback linearisation
+== 5 | Sliding-mode control and backstepping | G | Slotine and Li 7; Khalil 14
+topics: sliding surfaces; chattering; boundary layers; backstepping
+nb: Sliding-mode control and backstepping
+== 6 | Underactuated systems | G | Tedrake
+topics: pendulum, cart-pole and acrobot; controllability; partial feedback linearisation
+nb: Underactuated model systems
+== 7 | Energy shaping, orbits and limit cycles | G | Tedrake
+topics: swing-up; orbital stabilisation; Poincaré maps
+nb: Swing-up and limit cycles
+== 8 | Nonholonomic systems | G | Murray, Li and Sastry
+topics: Lie brackets; controllability; chained forms
+nb: Control of nonholonomic systems
+== 9 | Safety-critical control | G | Ames et al.
+topics: invariance; control barrier functions; safety filters by quadratic programming
+nb: Control barrier functions
+== 10 | Research frontiers | R | survey papers
+topics: contraction theory; sum-of-squares verification; neural Lyapunov and barrier certificates
+nb: Certificates for nonlinear control
+
+@subject 11 | Optimal and Predictive Control | optimal-and-predictive-control | A | 8
+about: Control as optimisation, from linear-quadratic problems to model predictive control through contact.
+book: D. Bertsekas, *Dynamic Programming and Optimal Control*
+book: D. Kirk, *Optimal Control Theory*
+book: J. Rawlings, D. Mayne and M. Diehl, *Model Predictive Control*, 2nd ed. | https://engineering.ucsb.edu/~jbraw/mpc/MPC-book-2nd-edition-4th-printing.pdf
+book: J. Betts, *Practical Methods for Optimal Control and Estimation Using Nonlinear Programming*
+course: CMU 16-745, Optimal Control and Reinforcement Learning | https://optimalcontrol.ri.cmu.edu/lectures/
+link: CasADi | https://github.com/casadi/casadi
+
+== 1 | Optimisation for control | U | Boyd and Vandenberghe
+topics: problem classes; KKT conditions; sequential quadratic and interior-point methods
+nb: Optimisation tools for control
+== 2 | Dynamic programming and the linear-quadratic regulator | G | Bertsekas
+topics: Bellman recursion; Riccati equation; weights; robustness; tracking
+nb: Linear-quadratic regulation <= RMC/07-optimal-predictive-and-learning-control/7.1-linear-quadratic-regulation.ipynb
+== 3 | Linear-quadratic-Gaussian control | G | Åström and Murray
+topics: Kalman filter duality; separation; loss of margins
+nb: LQG control
+== 4 | Continuous-time optimal control | G | Kirk
+topics: calculus of variations; Pontryagin's principle; Hamilton-Jacobi-Bellman equation; bang-bang control
+nb: Pontryagin and HJB
+== 5 | Direct trajectory optimisation | G | Betts
+topics: shooting and collocation; constraints; solvers and scaling
+nb: Direct methods
+== 6 | Iterative LQR and differential dynamic programming | G | CMU 16-745
+topics: backward and forward passes; regularisation; constraints
+nb: iLQR and DDP
+== 7 | Model predictive control | G | Rawlings, Mayne and Diehl
+topics: receding horizon; constraints; terminal cost and set; stability; real-time solution
+nb: Linear MPC
+nb: Nonlinear MPC
+== 8 | Robust and stochastic MPC | G | Rawlings, Mayne and Diehl
+topics: tube MPC; chance constraints; scenario methods
+nb: MPC under uncertainty
+== 9 | Optimal control through contact | R | research papers
+topics: contact-implicit formulations; hybrid trajectory optimisation
+nb: Planning and control through contact
+== 10 | Research frontiers | R | survey papers
+topics: sampling-based MPC (MPPI); differentiable MPC; learning with predictive control
+nb: Sampling-based and learned MPC

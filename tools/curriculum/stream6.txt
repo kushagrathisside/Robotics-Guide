@@ -1,0 +1,262 @@
+@stream 6 | Robot Platforms | 06-robot-platforms
+The major robot classes, each combining mechanics, control, perception and planning.
+
+@subject 21 | Manipulation and Grasping | manipulation-and-grasping | A | 7, 9, 12
+about: Moving objects with hands and arms, from contact mechanics to learned grasping.
+robot: panda, iiwa14, shadow_hand, leap_hand, allegro, robotiq_2f85
+book: M. Mason, *Mechanics of Robotic Manipulation*
+book: R. Murray, Z. Li and S. Sastry, *A Mathematical Introduction to Robotic Manipulation* | https://www.taylorfrancis.com/books/oa-mono/10.1201/9781315136370/mathematical-introduction-robotic-manipulation-richard-murray-zexiang-li-shankar-sastry
+book: R. Tedrake, *Robotic Manipulation* | https://manipulation.mit.edu/
+course: MIT Robotic Manipulation | https://manipulation.mit.edu/
+course: Stanford CS237B | https://web.stanford.edu/class/cs237b/
+
+== 1 | Hands and grasping tasks | U | Mason
+topics: grasp taxonomies; gripper types; pick-and-place pipeline
+nb: Grasping systems
+== 2 | Contact kinematics and mechanics | G | Murray, Li and Sastry
+topics: contact types; wrench bases; rolling and sliding constraints
+nb: Modelling contact
+== 3 | Friction and quasi-static manipulation | G | Mason
+topics: Coulomb friction; friction cones; limit surfaces; pushing
+nb: Friction and pushing
+== 4 | Grasp analysis | G | Murray, Li and Sastry
+topics: grasp matrix; form and force closure; internal forces; quality metrics
+nb: Form and force closure
+== 5 | Grasp synthesis and learned grasping | G | research papers
+topics: analytic search; data-driven grasp detection; clutter and bin picking
+nb: Synthesising grasps
+== 6 | Dexterous manipulation | G | Murray, Li and Sastry
+topics: hand kinematics; finger gaiting; in-hand reorientation
+nb: In-hand manipulation
+== 7 | Tactile sensing | G | research papers
+topics: tactile modalities; vision-based tactile sensors; slip and contact estimation
+nb: Touch
+== 8 | Contact-rich assembly | G | handbook chapters
+topics: peg-in-hole; compliance; search strategies
+nb: Assembly
+== 9 | Non-prehensile and dynamic manipulation | G | Mason
+topics: sliding, tipping, throwing; impact
+nb: Manipulating without grasping
+== 10 | Mobile manipulation | G | research papers
+topics: whole-body coordination; base placement; mobile manipulation stacks
+nb: Mobile manipulation
+== 11 | Research frontiers | R | survey papers
+topics: general-purpose dexterity; deformable objects; tactile foundation models
+nb: Open problems in manipulation
+
+@subject 22 | Wheeled Mobile Robots and Autonomous Vehicles | mobile-robots-and-autonomous-vehicles | C | 8, 15
+about: Ground robots from differential drive to self-driving cars.
+robot: stretch3, tiago, tidybot, soccer_kit
+robot-note: a TurtleBot-class differential drive and a car-like vehicle are not in MuJoCo Menagerie and must be sourced before those chapters are written
+book: R. Siegwart, I. Nourbakhsh and D. Scaramuzza, *Introduction to Autonomous Mobile Robots*, 2nd ed.
+book: P. Corke, *Robotics, Vision and Control*, mobile-robot chapters
+book: R. Rajamani, *Vehicle Dynamics and Control*
+book: B. Paden et al., A survey of motion planning and control techniques for self-driving urban vehicles (2016)
+course: NPTEL, Wheeled Mobile Robots (IIT Madras and IIT Palakkad) | https://nptel.ac.in/courses/112106298
+course: Stanford CS237A | https://stanfordasl.github.io/PoRA-I/aa274a_aut2526/Syllabus_AA274A__2025_.pdf
+
+== 1 | Locomotion and wheel kinematics | U | Siegwart et al.
+topics: wheel types; kinematic models; mobility and steerability
+nb: Kinematics of wheeled robots
+== 2 | Nonholonomic motion control | G | Siegwart et al.
+topics: point and posture stabilisation; trajectory tracking
+nb: Controlling nonholonomic vehicles
+== 3 | Sensors and odometry | U | Siegwart et al.
+topics: wheel odometry; range, inertial and satellite sensors; error growth
+nb: Odometry and its errors
+== 4 | The navigation stack | G | Siegwart et al.
+topics: costmaps; global and local planners; recovery behaviours
+nb: Autonomous navigation
+== 5 | Vehicle dynamics | G | Rajamani
+topics: tyre models; bicycle model; lateral and longitudinal dynamics
+nb: Vehicle dynamics
+== 6 | Path tracking | G | Paden et al.
+topics: pure pursuit; Stanley; linear-quadratic and predictive tracking
+nb: Path-tracking controllers
+== 7 | Perception for driving | G | research papers
+topics: lane and object detection; sensor fusion; bird's-eye-view representations
+nb: Driving perception
+== 8 | Prediction and behaviour planning | G | Paden et al.
+topics: motion forecasting; rule and optimisation-based behaviour; interaction
+nb: Predicting and deciding in traffic
+== 9 | End-to-end driving | R | research papers
+topics: imitation and world models for driving; closed-loop evaluation
+nb: Learned driving stacks
+== 10 | Validation of autonomous vehicles | G | Koopman
+topics: operational design domain; scenario testing; safety cases
+nb: Validating autonomy
+
+@subject 23 | Aerial Robotics | aerial-robotics | S | 7, 8, 13
+about: Multirotors and other uncrewed aircraft: dynamics, control, autonomy and regulation.
+robot: skydio_x2, crazyflie2
+book: R. Beard and T. McLain, *Small Unmanned Aircraft: Theory and Practice* | https://github.com/randybeard/uavbook
+book: R. Mahony, V. Kumar and P. Corke, Multirotor aerial vehicles (IEEE RAM, 2012)
+book: D. Mellinger and V. Kumar, Minimum snap trajectory generation and control for quadrotors (ICRA, 2011)
+course: WPI RBE595, autonomy for aerial robots | https://pear.wpi.edu/teaching/rbe595/fall2025.html
+course: UMD ENAE 788M, autonomous aerial robotics | https://prg.cs.umd.edu/enae788m
+link: MAVSim course code | https://github.com/byu-magicc/mavsim_public
+
+== 1 | Flight basics and aerodynamics | U | Beard and McLain
+topics: forces and moments; rotor thrust and drag; vehicle configurations
+nb: How aircraft fly
+== 2 | Quadrotor modelling | U | Mahony et al.
+topics: frames; Newton-Euler model; mixer; actuator dynamics
+nb: Quadrotor dynamics
+== 3 | Attitude control | G | Mahony et al.
+topics: rotation errors; geometric control on SO(3); rate loops
+nb: Attitude control
+== 4 | Position control | G | Mahony et al.
+topics: cascaded structure; hover linearisation; geometric tracking
+nb: Position and trajectory control
+== 5 | Trajectory generation | G | Mellinger and Kumar
+topics: differential flatness; minimum-snap polynomials; time allocation
+nb: Minimum-snap trajectories
+== 6 | Onboard state estimation | G | Beard and McLain
+topics: complementary and Kalman filters; GNSS; visual-inertial odometry
+nb: Estimating a drone's state
+== 7 | Autopilots and hardware | U | project documentation
+topics: PX4 and ArduPilot; sensors, ESCs and batteries; software-in-the-loop
+nb: Flying with an autopilot
+== 8 | Perception and avoidance | G | research papers
+topics: mapping; local planning; high-speed flight
+nb: Obstacle avoidance
+== 9 | Fixed-wing and VTOL | G | Beard and McLain
+topics: aerodynamic coefficients; trim; autopilot loops; path following
+nb: Fixed-wing guidance and control
+== 10 | Swarms and aerial manipulation | G | research papers
+topics: formation flight; payload transport; arms on drones
+nb: Aerial teams and manipulation
+== 11 | Rules and safety | U | national regulators
+topics: airspace classes; licensing and registration; failsafes; risk assessment
+nb: Operating drones responsibly
+== 12 | Research frontiers | R | survey papers
+topics: learned agile flight; fault-tolerant control; energy autonomy
+nb: Open problems in aerial robotics
+
+@subject 24 | Legged and Humanoid Robots | legged-and-humanoid-robots | S | 7, 11, 19
+about: Walking, running and whole-body behaviour.
+robot: go2, anymal_c, spot, cassie, g1, h1, apollo, berkeley_humanoid, op3
+book: S. Kajita et al., *Introduction to Humanoid Robotics*
+book: M. Raibert, *Legged Robots That Balance*
+book: E. Westervelt et al., *Feedback Control of Dynamic Bipedal Robot Locomotion*
+book: P. Wensing et al., Optimisation-based control for dynamic legged robots (survey)
+course: MIT Underactuated Robotics, walking chapters | https://underactuated.mit.edu/
+course: NPTEL, Advanced Robotics (IIT Kanpur) | https://archive.nptel.ac.in/content/syllabus_pdf/112104316.pdf
+
+== 1 | Legged morphology and gaits | U | Raibert
+topics: bipeds and quadrupeds; gait diagrams; static and dynamic stability
+nb: Legs and gaits
+== 2 | Reduced-order models | G | Kajita et al.; Tedrake
+topics: inverted pendulum; spring-loaded pendulum; linear inverted pendulum
+nb: Simple models of walking and running
+== 3 | Balance | G | Kajita et al.
+topics: zero-moment point; capture point; centroidal momentum
+nb: ZMP and capture point
+== 4 | Hybrid dynamics and limit cycles | G | Westervelt et al.
+topics: impacts; Poincaré stability; hybrid zero dynamics
+nb: Hybrid locomotion dynamics
+== 5 | Footstep and motion planning | G | Kajita et al.
+topics: walking-pattern generation; footstep search; terrain
+nb: Planning steps
+== 6 | Predictive control | G | Wensing et al.
+topics: centroidal and convex MPC; contact scheduling
+nb: MPC for legged robots
+== 7 | Whole-body control | G | Wensing et al.
+topics: task hierarchies; quadratic-programming controllers; contact forces
+nb: Whole-body control
+== 8 | Learned locomotion | G | research papers
+topics: massively parallel RL; teacher-student training; sim-to-real
+nb: Learning to walk
+== 9 | Loco-manipulation and teleoperation | R | research papers
+topics: motion retargeting; humanoid teleoperation; whole-body policies
+nb: Humanoid loco-manipulation
+== 10 | Hardware | G | research papers
+topics: actuators; power; sensing; mechanical design for impacts
+nb: Building legged robots
+== 11 | Research frontiers | R | survey papers
+topics: robust agility; general humanoid skills; safety around people
+nb: Open problems in legged robotics
+
+@subject 25 | Field, Marine and Space Robotics | field-marine-and-space-robotics | S | 7, 13, 15
+about: Robots that work outdoors, underwater and in orbit.
+robot-note: MuJoCo Menagerie has no marine, space or rover model; published models from their makers or research repositories must be sourced, with licences checked, before those chapters are written
+book: T. Fossen, *Handbook of Marine Craft Hydrodynamics and Motion Control*, 2nd ed. | https://github.com/cybergalactic/FossenHandbook
+book: A. Flores-Abad et al., A review of space robotics technologies for on-orbit servicing (2014)
+book: Robotic manipulation and capture in space: a survey (2021) | https://www.frontiersin.org/articles/10.3389/frobt.2021.686723
+book: B. Siciliano and O. Khatib (eds.), *Springer Handbook of Robotics*, field chapters | https://link.springer.com/referencework/10.1007/978-3-319-32552-1
+course: IIT Madras dual degree, Field and Service Robotics | https://ed.iitm.ac.in/site_resources/programs/docs/IDDD_Robotics_2025.pdf
+
+== 1 | Outdoor autonomy and terrain | U | Springer Handbook
+topics: terrain perception and traversability; localisation without maps; reliability
+nb: Autonomy in unstructured terrain
+== 2 | Agricultural robotics | G | survey papers
+topics: navigation in crops; sensing; selective harvesting; weeding
+nb: Robots in agriculture
+== 3 | Construction, mining and inspection | G | Springer Handbook
+topics: heavy-machine automation; infrastructure inspection
+nb: Heavy and inspection robotics
+== 4 | Rescue and hazardous environments | G | Springer Handbook
+topics: search and rescue; nuclear decommissioning; communication constraints
+nb: Robots in hazardous places
+== 5 | Marine craft modelling | G | Fossen
+topics: six-degree-of-freedom models; added mass; damping; environmental loads
+nb: Underwater and surface vehicle dynamics
+== 6 | Marine guidance and control | G | Fossen
+topics: guidance laws; course and depth control; allocation
+nb: Guidance and control of marine craft
+== 7 | Underwater sensing and navigation | G | survey papers
+topics: sonar; acoustic positioning; Doppler logs; optical limits
+nb: Navigating underwater
+== 8 | Space robotics | G | Flores-Abad et al.
+topics: orbital environment; on-orbit servicing; capture
+nb: Robots in orbit
+== 9 | Free-floating manipulator dynamics | G | Flores-Abad et al.
+topics: momentum conservation; generalised Jacobian; reaction-null control
+nb: Free-floating arms
+== 10 | Planetary rovers | G | Springer Handbook
+topics: wheel-soil interaction; visual odometry; autonomy under delay
+nb: Rovers
+== 11 | Research frontiers | R | survey papers
+topics: long-term autonomy; multi-domain teams; in-space assembly
+nb: Open problems in field robotics
+
+@subject 26 | Soft, Bio-inspired and Micro Robotics | soft-bio-and-micro-robotics | S | 4, 7
+about: Robots made of compliant material, copied from biology, or too small for ordinary mechanics.
+robot: fruitfly, softfoot
+robot-note: continuum and soft-arm models must be sourced separately
+book: D. Rus and M. Tolley, Design, fabrication and control of soft robots (Nature, 2015)
+book: C. Della Santina, C. Duriez and D. Rus, Model-based control of soft robots: a survey | https://arxiv.org/abs/2110.01358
+book: R. Webster and B. Jones, Design and kinematic modeling of constant curvature continuum robots (IJRR, 2010)
+book: M. Sitti, *Mobile Microrobotics*
+course: NPTEL, Microrobotics (IIT Indore), listed for 2026
+
+== 1 | Soft robots and materials | U | Rus and Tolley
+topics: compliance; elastomers and smart materials; embodied intelligence
+nb: Why soft
+== 2 | Soft actuators and sensors | G | Rus and Tolley
+topics: pneumatic, tendon, shape-memory and electroactive actuation; stretchable sensing
+nb: Actuating and sensing soft bodies
+== 3 | Continuum kinematics | G | Webster and Jones
+topics: constant curvature; variable-strain models; inverse problems
+nb: Continuum robot kinematics
+== 4 | Mechanics of soft bodies | G | Della Santina et al.
+topics: Cosserat rods; finite elements; reduced-order models
+nb: Modelling deformation
+== 5 | Control of soft robots | G | Della Santina et al.
+topics: kinematic and dynamic controllers; learning-based control
+nb: Controlling soft robots
+== 6 | Bio-inspired locomotion | G | research papers
+topics: crawling, swimming, flapping and climbing; scaling laws
+nb: Locomotion from biology
+== 7 | Fabrication | U | Rus and Tolley
+topics: moulding; multi-material printing; integration
+nb: Making soft robots
+== 8 | Physics at small scales | G | Sitti
+topics: surface forces; low Reynolds number; scaling
+nb: The microscale world
+== 9 | Microrobot actuation | G | Sitti
+topics: magnetic, optical, acoustic and biohybrid actuation; biomedical use
+nb: Driving microrobots
+== 10 | Research frontiers | R | survey papers
+topics: autonomy without rigid parts; co-design; microrobot swarms in the body
+nb: Open problems in soft and micro robotics

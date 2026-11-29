@@ -1,0 +1,164 @@
+@stream 7 | Humans, Applications and Society | 07-humans-applications-society
+Robots among people: interaction, industry, medicine, safety and ethics.
+
+@subject 27 | Human-Robot Interaction, Haptics and Teleoperation | hri-haptics-and-teleoperation | S | 8, 9
+about: Designing and controlling robots that share space, tasks or control with people.
+robot: aloha, so101, panda, ms_human
+book: C. Bartneck et al., *Human-Robot Interaction: An Introduction*, 2nd ed. | https://www.cambridge.org/9781009424233
+book: P. Hokayem and M. Spong, Bilateral teleoperation: an historical survey | https://doi.org/10.1016/j.automatica.2006.06.027
+book: B. Siciliano and O. Khatib (eds.), *Springer Handbook of Robotics*, haptics and telerobotics chapters
+course: Georgia Tech CS 7633, Human-Robot Interaction | https://robotics.gatech.edu/degrees/masters-detailed-curriculum
+
+== 1 | Foundations of interaction | U | Bartneck et al.
+topics: interaction paradigms; anthropomorphism; trust; acceptance
+nb: What interaction involves
+== 2 | Human factors and interface design | U | Bartneck et al.
+topics: perception and motor limits; workload; interface design
+nb: Designing for people
+== 3 | Studies and evaluation | G | Bartneck et al.
+topics: experiment design; measures; statistics; research ethics
+nb: Running HRI studies
+== 4 | Communication, intent and social robots | G | Bartneck et al.
+topics: speech, gesture and gaze; intent prediction; legible motion
+nb: Communicating intent
+== 5 | Shared autonomy | G | research papers
+topics: blending; goal inference; assistance policies
+nb: Sharing control
+== 6 | Physical interaction | G | handbook chapters
+topics: collision detection and reaction; speed and separation; power and force limits
+nb: Safe physical interaction
+== 7 | Haptics | G | handbook chapters
+topics: human touch; kinaesthetic and tactile devices; rendering stability
+nb: Haptic rendering
+== 8 | Teleoperation architectures | G | Hokayem and Spong
+topics: unilateral and bilateral; position-position, position-force and four-channel; transparency
+nb: Master-slave architectures
+== 9 | Stability and time delay | G | Hokayem and Spong
+topics: passivity; wave variables; time-domain passivity
+nb: Teleoperation with delay
+== 10 | Research frontiers | R | survey papers
+topics: foundation models in interaction; long-term interaction; teleoperation for data
+nb: Open problems in HRI
+
+@subject 28 | Industrial Robotics and Automation | industrial-robotics-and-automation | C | 6
+about: Robots and automation in factories and warehouses.
+robot: ur5e, ur10e, crx5ia, iiwa14, sawyer, baxter
+book: M. Groover, *Automation, Production Systems and Computer-Integrated Manufacturing*, 5th ed. | https://www.pearson.com/en-ca/subject-catalog/p/automation-production-systems-and-computer-integrated-manufacturing/P200000003297/9780137518579
+book: M. Groover et al., *Industrial Robotics: Technology, Programming and Applications*
+book: J. J. Craig, *Introduction to Robotics*, Chapters 12 and 13
+book: F. Petruzella, *Programmable Logic Controllers*
+course: NPTEL, Industrial Robotics: Theories for Implementation (IIT-ISM Dhanbad), listed for 2026
+course: GATE 2027 Robotics and Automation syllabus, section A.3 | https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/RA_GATE2027_Syllabus.pdf
+
+== 1 | Industrial robots and applications | U | Groover
+topics: configurations; specifications; accuracy and repeatability; welding, painting, handling, assembly
+nb: Industrial robots at work
+== 2 | Robot programming and off-line programming | U | Craig 12, 13
+topics: teach-in and textual languages; frames and motion commands; off-line programming and calibration
+nb: Programming levels and off-line programming <= MFoR/09-programming-and-off-line-programming/9.1-levels-of-programming-and-off-line-programming.ipynb !rewrite
+== 3 | Sensing and actuation in automation | U | Groover
+topics: industrial sensors; pneumatic and electric actuation; interfaces
+nb: Hardware of an automated cell
+== 4 | Programmable logic controllers | U | Petruzella
+topics: scan cycle; ladder logic; timers and counters; IEC 61131-3 languages
+nb: PLC programming
+== 5 | CNC and positioning systems | U | Groover
+topics: axes and interpolation; open and closed loop positioning; precision
+nb: Numerical control
+== 6 | Machine vision and inspection | G | Groover
+topics: lighting; measurement; defect detection
+nb: Vision in production
+== 7 | Material handling, storage and identification | U | Groover
+topics: conveyors and guided vehicles; automated storage and retrieval; barcodes and RFID
+nb: Moving and tracking material
+== 8 | Work cells and collaborative robots | G | Groover; standards
+topics: cell layout; cycle time; collaborative operation; risk assessment
+nb: Designing a work cell
+== 9 | Manufacturing systems | G | Groover
+topics: flexible manufacturing; computer-integrated manufacturing; planning and quality
+nb: Production systems and CIM
+== 10 | Research frontiers | R | survey papers
+topics: high-mix automation; learning in factories; human-centred manufacturing
+nb: Open problems in industrial automation
+
+@subject 29 | Medical, Rehabilitation and Assistive Robotics | medical-rehabilitation-and-assistive-robotics | S | 9
+about: Robots for surgery, therapy and daily assistance.
+robot: ms_human
+robot-note: a surgical-robot model must be sourced separately
+book: A. Schweikard and F. Ernst, *Medical Robotics* | https://link.springer.com/book/10.1007/978-3-319-22891-4
+book: B. Siciliano and O. Khatib (eds.), *Springer Handbook of Robotics*, medical and rehabilitation chapters
+course: EPFL MSc Robotics offers a medical-robotics orientation
+
+== 1 | Medical robotics overview | U | Schweikard and Ernst
+topics: roles and autonomy levels; clinical requirements
+nb: Robots in medicine
+== 2 | Surgical robot kinematics | G | Schweikard and Ernst
+topics: remote centre of motion; instrument kinematics; teleoperated surgery
+nb: Surgical robot mechanisms
+== 3 | Navigation and registration | G | Schweikard and Ernst
+topics: tracking; point and surface registration; error analysis
+nb: Registering patient and robot
+== 4 | Image guidance and motion compensation | G | Schweikard and Ernst
+topics: treatment planning; respiratory motion; prediction
+nb: Following a moving target
+== 5 | Surgical autonomy | R | research papers
+topics: task automation; tissue modelling; supervision
+nb: Autonomy in surgery
+== 6 | Rehabilitation robotics | G | Springer Handbook
+topics: therapy devices; assist-as-needed control; outcome measures
+nb: Robot-aided therapy
+== 7 | Prostheses and exoskeletons | G | research papers
+topics: impedance control of legs; myoelectric control; metabolic cost
+nb: Wearable robots
+== 8 | Assistive robots | G | Springer Handbook
+topics: mobility and manipulation aids; elder care; usability
+nb: Assisting daily life
+== 9 | Neural interfaces | R | research papers
+topics: muscle and brain signals; decoding; closed-loop control
+nb: Interfacing with the nervous system
+== 10 | Regulation and clinical evaluation | G | regulatory documents
+topics: device classes; software as a medical device; trials and evidence
+nb: Bringing a medical robot to patients
+
+@subject 30 | Safety, Verification, Ethics and Standards | safety-verification-ethics-and-standards | C | -
+about: Showing that a robot is acceptably safe, and deciding what it should be allowed to do.
+book: N. Leveson, *Engineering a Safer World*
+book: P. Koopman, *How Safe Is Safe Enough?*
+book: S. Seshia, D. Sadigh and S. Sastry, Toward verified artificial intelligence
+book: P. Lin, R. Jenkins and K. Abney (eds.), *Robot Ethics 2.0*
+link: ISO 10218-1:2025, industrial robot safety | https://www.iso.org/standard/73933.html
+course: TU Delft, Robot and Society | https://www.tudelft.nl/en/education/programmes/masters/robotics/msc-robotics/programme
+
+== 1 | Safety engineering foundations | U | Leveson
+topics: hazards and risk; fault trees; failure modes; defence in depth
+nb: Thinking about safety
+== 2 | Robot safety standards | G | ISO documents
+topics: ISO 10218 parts 1 and 2 (2025); ISO/TS 15066; ISO 13482; collaborative operation
+nb: Standards for robots
+== 3 | Functional safety | G | IEC and ISO documents
+topics: safety integrity and performance levels; safety-rated functions
+nb: Functional safety
+== 4 | Systems-theoretic analysis | G | Leveson
+topics: control structures; unsafe control actions; STPA
+nb: STPA for a robot
+== 5 | Verification and validation | G | survey papers
+topics: requirements; testing; model checking; reachability
+nb: Verifying robot systems
+== 6 | Safety of learned components | R | Seshia et al.
+topics: specification; robustness verification; evaluation limits
+nb: Assuring learned behaviour
+== 7 | Runtime assurance | G | research papers
+topics: monitors; simplex architecture; safety filters
+nb: Safety at run time
+== 8 | Security | G | survey papers
+topics: threat models; middleware security; spoofing of sensors
+nb: Securing robots
+== 9 | Ethics | U | Lin et al.
+topics: responsibility; privacy; care robots; autonomous weapons
+nb: Robot ethics
+== 10 | Law, policy and society | U | policy documents
+topics: liability; regulation of AI and machinery; work and employment
+nb: Robots and society
+== 11 | Research frontiers | R | survey papers
+topics: safety cases for autonomy; probabilistic assurance; governance
+nb: Open problems in robot assurance

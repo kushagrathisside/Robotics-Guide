@@ -1,0 +1,124 @@
+@stream 4 | Planning and Decision Making | 04-planning-and-decision
+Choosing what to do and how to move, alone or in teams.
+
+@subject 15 | Motion Planning and Trajectory Generation | motion-planning-and-trajectories | C | 6
+about: Collision-free paths and time laws that a robot can execute.
+robot: ur5e, panda
+book: S. LaValle, *Planning Algorithms* | http://planning.cs.uiuc.edu
+book: H. Choset et al., *Principles of Robot Motion* | https://www.cs.cmu.edu/~motionplanning
+book: J. J. Craig, *Introduction to Robotics*, Chapter 7
+book: K. M. Lynch and F. C. Park, *Modern Robotics*, Chapters 9 and 10
+course: CMU Robot Motion Planning notes | https://www.cs.cmu.edu/~motionplanning/lecture/lecture.html
+course: Berkeley CS 287, Advanced Robotics | https://www2.eecs.berkeley.edu/Courses/CS287
+
+== 1 | Trajectory generation | U | Craig 7; Lynch and Park 9
+topics: cubic and quintic polynomials; via points and splines; trapezoidal and S-curve profiles; Cartesian paths; time scaling
+nb: Joint-space polynomial trajectories <= MFoR/07-trajectory-generation/7.1-joint-space-polynomial-trajectories.ipynb
+nb: Via points and splines <= MFoR/07-trajectory-generation/7.2-via-points-and-splines.ipynb
+nb: Cartesian paths and SLERP <= MFoR/07-trajectory-generation/7.3-cartesian-paths-and-slerp.ipynb !rewrite
+nb: Time-optimal time scaling
+== 2 | Configuration space and collision checking | U | Choset et al. 3; LaValle
+topics: obstacles in configuration space; Minkowski sums; bounding volumes; distance queries
+nb: Configuration-space obstacles and collision detection
+== 3 | Graph search | U | LaValle
+topics: breadth- and depth-first; Dijkstra; A-star; incremental search
+nb: Search-based planning
+== 4 | Roadmaps, decompositions and potential fields | G | Choset et al.
+topics: visibility graphs; cell decomposition; navigation functions; local minima
+nb: Classical planners
+== 5 | Sampling-based planning | G | LaValle; Choset et al.
+topics: PRM; RRT and RRT-Connect; asymptotic optimality; narrow passages
+nb: Probabilistic roadmaps and random trees
+nb: Optimal sampling-based planning
+== 6 | Kinodynamic and nonholonomic planning | G | LaValle
+topics: differential constraints; Dubins and Reeds-Shepp paths; lattice planners
+nb: Planning with differential constraints
+== 7 | Optimisation-based planning | G | research papers
+topics: covariant and stochastic optimisation; sequential convex methods; convex decompositions
+nb: Trajectory optimisation for planning
+== 8 | Feedback plans and replanning | G | LaValle; Tedrake
+topics: navigation functions; funnels; anytime and reactive methods
+nb: Replanning and feedback motion planning
+== 9 | Planning under uncertainty | G | LaValle
+topics: chance constraints; belief-space planning
+nb: Planning with uncertainty
+== 10 | Research frontiers | R | survey papers
+topics: learned samplers and planners; massively parallel planning; certified planning
+nb: Open problems in motion planning
+
+@subject 16 | Decision Making and Task Planning | decision-making-and-task-planning | C | 1
+about: Selecting actions over long horizons, with logic, probability and structured behaviour.
+book: S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed.
+book: M. Kochenderfer, T. Wheeler and K. Wray, *Algorithms for Decision Making* | https://algorithmsbook.com
+book: M. Ghallab, D. Nau and P. Traverso, *Automated Planning and Acting*
+book: M. Colledanchise and P. Ögren, *Behavior Trees in Robotics and AI*
+course: NPTEL, Foundations of Cognitive Robotics (IIT Kanpur), listed for 2026
+
+== 1 | Agents and search | U | Russell and Norvig
+topics: agent models; informed search; adversarial search; constraint satisfaction
+nb: Search for decisions
+== 2 | Logic and classical planning | U | Ghallab et al.
+topics: propositional and first-order logic; STRIPS and PDDL; heuristic planners
+nb: Symbolic planning
+== 3 | State machines and behaviour trees | U | Colledanchise and Ögren
+topics: finite and hierarchical state machines; behaviour trees; reactivity and modularity
+nb: Structuring robot behaviour
+== 4 | Probabilistic reasoning | G | Russell and Norvig
+topics: Bayesian networks; temporal models; utility theory
+nb: Reasoning under uncertainty
+== 5 | Markov decision processes | G | Kochenderfer et al.
+topics: value and policy iteration; online planning; Monte Carlo tree search
+nb: Markov decision processes
+== 6 | Partial observability | G | Kochenderfer et al.
+topics: belief states; offline and online POMDP solvers
+nb: POMDPs
+== 7 | Task and motion planning | G | survey papers
+topics: symbolic-geometric interface; sampling in hybrid spaces; logic-geometric programming
+nb: Task and motion planning
+== 8 | Multi-agent decisions | G | Kochenderfer et al.
+topics: games; equilibria; interactive decision making
+nb: Decisions with other agents
+== 9 | Language models as task planners | R | research papers
+topics: grounding; affordances; verification of generated plans
+nb: Planning with language models
+== 10 | Research frontiers | R | survey papers
+topics: neuro-symbolic planning; long-horizon autonomy; explainable decisions
+nb: Open problems in robot decision making
+
+@subject 17 | Multi-Robot and Swarm Systems | multi-robot-and-swarm-systems | A | 15, 16
+about: Coordination of many robots through communication and local rules.
+robot: crazyflie2, soccer_kit
+book: F. Bullo, J. Cortés and S. Martínez, *Distributed Control of Robotic Networks* | https://motion.me.ucsb.edu/book-dcrn/download.html
+book: M. Mesbahi and M. Egerstedt, *Graph Theoretic Methods in Multiagent Networks*
+book: Y. Shoham and K. Leyton-Brown, *Multiagent Systems*
+
+== 1 | Architectures and communication | U | handbook chapters
+topics: centralised and distributed designs; network models; delays and losses
+nb: Multi-robot architectures
+== 2 | Graphs and consensus | G | Mesbahi and Egerstedt
+topics: Laplacian; consensus dynamics; connectivity
+nb: Consensus
+== 3 | Formation and coverage | G | Bullo et al.
+topics: rendezvous; formation control; Voronoi coverage
+nb: Formation and coverage control
+== 4 | Task allocation | G | research papers
+topics: assignment problems; auctions; coalition formation
+nb: Allocating tasks
+== 5 | Multi-agent path finding | G | research papers
+topics: conflict-based search; prioritised planning; reciprocal velocity obstacles
+nb: Collision-free paths for teams
+== 6 | Cooperative localisation and mapping | G | SLAM Handbook
+topics: covariance intersection; distributed estimation; map merging
+nb: Estimating as a team
+== 7 | Cooperative manipulation and transport | G | research papers
+topics: grasp matrix for teams; load sharing; cable-suspended transport
+nb: Carrying together
+== 8 | Swarm robotics | G | survey papers
+topics: emergent behaviour; local rules; scalability; robustness
+nb: Swarm behaviours
+== 9 | Multi-agent reinforcement learning | R | survey papers
+topics: non-stationarity; centralised training with decentralised execution
+nb: Learning in teams
+== 10 | Research frontiers | R | survey papers
+topics: heterogeneous teams; security against faulty agents; human-swarm interaction
+nb: Open problems in multi-robot systems

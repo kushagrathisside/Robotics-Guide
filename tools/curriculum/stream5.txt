@@ -1,0 +1,155 @@
+@stream 5 | Learning and Embodied AI | 05-learning-and-embodied-ai
+Robots that acquire models and skills from data, up to foundation models. This stream changes fastest: every notebook carries a review date.
+
+@subject 18 | Machine and Deep Learning for Robotics | machine-and-deep-learning | C | 1, 2
+about: Statistical learning and neural networks, chosen for what robots need.
+book: S. Prince, *Understanding Deep Learning* | https://github.com/udlbook/udlbook
+book: C. Bishop and H. Bishop, *Deep Learning: Foundations and Concepts*
+book: I. Goodfellow, Y. Bengio and A. Courville, *Deep Learning*
+book: K. Murphy, *Probabilistic Machine Learning*
+course: NPTEL, Introduction to Application of AI to Robotics (IIT Roorkee), listed for 2026
+video: Stanford CS229, Machine Learning (Andrew Ng, Autumn 2018) | https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU
+video: Cornell CS4780, Machine Learning for Intelligent Systems (Kilian Weinberger) | https://www.youtube.com/playlist?list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS
+video: DeepMind x UCL Deep Learning Lecture Series 2020 (12 lectures) | https://www.youtube.com/playlist?list=PLqYmG7hTraZCDxZ44o4p3N5Anz3lLRVZF
+video: MIT 6.S191, Introduction to Deep Learning (Alexander Amini) | https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI
+video: Stanford CS231n, Convolutional Neural Networks (Spring 2017) | https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv
+video: Andrej Karpathy, Neural Networks: Zero to Hero | https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ
+
+== 1 | Supervised learning | U | Bishop
+topics: regression and classification; loss functions; generalisation; regularisation; validation
+nb: Supervised learning basics
+== 2 | Unsupervised learning | U | Murphy
+topics: clustering; mixture models and EM; principal components
+nb: Finding structure in data
+== 3 | Neural networks and training | U | Prince
+topics: multilayer networks; backpropagation; stochastic optimisers; initialisation and normalisation
+nb: Training neural networks
+== 4 | Convolutional networks | G | Prince
+topics: convolutions; residual networks; encoder-decoders
+nb: Convolutional networks
+== 5 | Sequence models and transformers | G | Prince
+topics: recurrence; attention; transformer blocks; tokenisation
+nb: Attention and transformers
+== 6 | Generative models | G | Prince
+topics: variational autoencoders; diffusion; flow matching
+nb: Generative models for robotics
+== 7 | Representation learning | G | research papers
+topics: self-supervision; contrastive and masked prediction; transfer
+nb: Learning representations
+== 8 | Learning models of dynamics | G | research papers
+topics: system identification with networks; residual and structured models; Gaussian processes
+nb: Learned dynamics
+== 9 | Uncertainty and robustness | G | Murphy
+topics: calibration; ensembles; distribution shift; out-of-distribution detection
+nb: Knowing when a model is wrong
+== 10 | Data and deployment | G | engineering practice
+topics: dataset design; evaluation protocols; quantisation and edge inference
+nb: From training to the robot
+== 11 | Research frontiers | R | survey papers
+topics: equivariant networks; continual learning; physics-informed learning
+nb: Learning research directions for robotics
+
+@subject 19 | Reinforcement and Imitation Learning | reinforcement-and-imitation-learning | A | 11, 18
+about: Learning behaviour from reward and from demonstration. Chapters 1 to 4 need only probability; the rest build on Subject 18.
+robot: 2r, go2
+book: R. Sutton and A. Barto, *Reinforcement Learning: An Introduction*, 2nd ed. | http://incompleteideas.net/book/the-book-2nd.html
+book: D. Bertsekas, *Reinforcement Learning and Optimal Control*
+book: T. Osa et al., *An Algorithmic Perspective on Imitation Learning*
+book: J. Kober, J. A. Bagnell and J. Peters, Reinforcement learning in robotics: a survey | https://www.ias.informatik.tu-darmstadt.de/uploads/Publications/Kober_IJRR_2013.pdf
+course: Berkeley CS 185/285, Deep Reinforcement Learning | https://rail.eecs.berkeley.edu/deeprlcourse
+course: CMU 16-831, Introduction to Robot Learning | https://sites.google.com/view/16-831-cmu/home
+course: Stanford CS224R, Deep Reinforcement Learning | https://cs224r.stanford.edu
+video: DeepMind x UCL Reinforcement Learning Lecture Series 2021 (13 lectures) | https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm
+video: David Silver, UCL course on reinforcement learning, 2015 (10 lectures) | https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ
+video: Pieter Abbeel, Foundations of Deep RL (6 lectures) | https://www.youtube.com/playlist?list=PLwRJQ4m4UJjNymuBM9RdmB3Z9N5-0IlY0
+video: Berkeley CS 185/285, Spring 2026, RAIL (27 videos) | https://www.youtube.com/playlist?list=PLKq1TCpsv3Y4
+link: Gymnasium | https://gymnasium.farama.org
+link: Stable-Baselines3 | https://github.com/DLR-RM/stable-baselines3
+
+== 1 | Decision processes and Bellman equations | U | Sutton and Barto 3
+topics: agent and environment; Markov decision processes; returns and discounting; policies and value functions; Bellman expectation and optimality equations
+nb: The reinforcement learning problem
+== 2 | Bandits and exploration | U | Sutton and Barto 2
+topics: action values; epsilon-greedy; upper confidence bounds; Thompson sampling; regret; exploration in large problems
+nb: Exploration and exploitation
+== 3 | Dynamic programming | U | Sutton and Barto 4
+topics: policy evaluation; policy improvement; policy and value iteration; contraction and convergence; asynchronous updates
+nb: Dynamic programming
+== 4 | Model-free prediction and control | U | Sutton and Barto 5 to 7
+topics: Monte Carlo; temporal difference; SARSA and Q-learning; on- and off-policy learning; multi-step returns and eligibility traces
+nb: Learning without a model
+== 5 | Function approximation and deep Q-networks | G | Sutton and Barto 9 to 11
+topics: semi-gradient methods; the deadly triad; experience replay and target networks; deep Q-network refinements
+nb: Value-based deep reinforcement learning
+== 6 | Policy gradients and actor-critic | G | Sutton and Barto 13
+topics: likelihood-ratio gradient; baselines; advantage estimation; actor-critic
+nb: Policy gradient methods
+== 7 | Policy optimisation and continuous control | G | Abbeel lectures 4 and 5
+topics: trust regions; PPO; deterministic gradients; maximum-entropy RL and SAC; practical details that decide results
+nb: Algorithms for continuous control
+== 8 | Model-based RL | G | Sutton and Barto 8; CS 285
+topics: learned models; planning with them; Dyna; latent world models
+nb: Model-based reinforcement learning
+== 9 | Imitation learning | G | Osa et al.; CS 285
+topics: behaviour cloning; compounding error; DAgger; inverse and adversarial methods
+nb: Learning from demonstrations
+== 10 | Diffusion policies and action chunking | G | Chi et al. 2023; Zhao et al. 2023
+topics: multimodal action distributions; diffusion and flow policies; action chunking with transformers
+nb: Generative policies
+== 11 | Offline RL | G | CS 285
+topics: distribution shift; conservative and implicit methods
+nb: Offline reinforcement learning
+== 12 | Sim-to-real transfer | G | research papers
+topics: domain randomisation; privileged learning; adaptation
+nb: Policies that survive the real world
+== 13 | Safe and residual RL | G | survey papers
+topics: constrained decision processes; shields; residual policies on classical control
+nb: Safety and structure in RL
+== 14 | Multi-task, hierarchical and sequence-model RL | R | CS 285
+topics: goal-conditioned and multi-task learning; options and skills; reinforcement learning with sequence and language models
+nb: Beyond a single task
+== 15 | Research frontiers | R | survey papers
+topics: reward and task specification; learning theory; real-world autonomous learning; evaluation rigour
+nb: Open problems in robot learning
+
+@subject 20 | Robot Foundation Models and Embodied AI | robot-foundation-models | A | 18, 19
+about: Large pretrained models for robot perception, planning and control. Methods are taught first; model names and numbers carry a review date and a primary source.
+robot: aloha, so101, google_robot
+book: Foundation models in robotics: applications, challenges and the future (survey, 2023) | https://arxiv.org/abs/2312.07843
+book: Vision-language-action models: a life-cycle survey (2026) | https://arxiv.org/abs/2611.18372
+course: ETH Zurich, Robot Learning: From Fundamentals to Foundation Models | https://cvg.ethz.ch/lectures/Robot-Learning/
+course: MIT Robotic Manipulation | https://manipulation.mit.edu/
+
+== 1 | Transformers and large language models | G | Prince
+topics: pretraining; scaling; instruction tuning; in-context learning
+nb: Language models in brief
+== 2 | Vision-language models | G | research papers
+topics: contrastive image-text models; multimodal transformers; grounding
+nb: Vision-language models
+== 3 | Language models as planners and programmers | G | research papers
+topics: affordance grounding; code as policies; tool use; plan checking
+nb: Language-conditioned robot behaviour
+== 4 | Vision-language-action models | G | research papers
+topics: RT-style, open and humanoid model families; embodiment conditioning
+nb: Vision-language-action models
+== 5 | Action representations | G | research papers
+topics: discrete tokens; regression chunks; diffusion and flow-matching heads; dual-rate systems
+nb: How a model outputs actions
+== 6 | World models | R | research papers
+topics: latent dynamics; video prediction; world-action models
+nb: World models
+== 7 | Robot data | G | Open X-Embodiment
+topics: teleoperation systems; human video; cross-embodiment datasets; data curation
+nb: Collecting and using robot data
+== 8 | Training, fine-tuning and deployment | G | research papers
+topics: pretraining and post-training; adaptation with few demonstrations; latency and onboard inference
+nb: Adapting a policy to your robot
+== 9 | Evaluation | G | benchmark papers
+topics: simulation and real benchmarks; success statistics; generalisation axes
+nb: Measuring generalist policies
+== 10 | Safety and limits | G | survey papers
+topics: failure modes; monitoring and fallbacks; what current evidence does not show
+nb: Reliability of foundation-model robots
+== 11 | Research frontiers | R | survey papers
+topics: data efficiency; long-horizon memory; verification; reasoning in action space
+nb: Open problems in embodied AI

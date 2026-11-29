@@ -1,0 +1,16 @@
+"""Constants shared by the sources of the Chapter 11.2 notebooks (links come from docs/REFERENCES.md only)."""
+
+COURSE = "Optimal and Predictive Control"
+CHAPTER = "Chapter 11.2 — Dynamic programming and the linear-quadratic regulator"
+CH_DIR = "02-mechanics-and-control/11-optimal-and-predictive-control/02-dynamic-programming-and-the-linear-quadratic-regulator"
+
+YT = "https://www.youtube.com/watch?v="
+BRUNTON = f"[S. Brunton, *Control Bootcamp* (overview video)]({YT}Pi7l8mMjYVE)"
+TEDRAKE_LECT = f"[MIT *Underactuated Robotics* (R. Tedrake), example lecture]({YT}pZ5-yS4X0wg)"
+TEDRAKE = "[R. Tedrake, *Underactuated Robotics* (MIT, free online)](https://underactuated.mit.edu/)"
+SUTTON = "[R. S. Sutton and A. G. Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (free online from the authors)](http://incompleteideas.net/book/the-book-2nd.html)"
+CMU = "[CMU 16-745 *Optimal Control and Reinforcement Learning*, lecture notes](https://optimalcontrol.ri.cmu.edu/)"
+MATHWORKS = "[MATLAB Tech Talks — control systems playlist index (including *Understanding MPC*)](https://www.mathworks.com/videos/tech-talks/controls.html)"
+MR_BOOK = "[Lynch and Park, *Modern Robotics* (free preprint)](https://hades.mech.northwestern.edu/images/2/25/MR-v2.pdf)"
+KOBER = "[Kober, Bagnell and Peters, *Reinforcement learning in robotics: a survey*, IJRR 2013](https://www.ias.informatik.tu-darmstadt.de/uploads/Publications/Kober_IJRR_2013.pdf)"
+MUJOCO_DOCS = "[MuJoCo documentation](https://mujoco.readthedocs.io/)"

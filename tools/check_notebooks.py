@@ -68,8 +68,11 @@ def check(path: Path):
             errors.append(f"unknown video id {m.group(1)} (not in docs/video_index.json or REFERENCES.md)")
     if "colab-badge" not in md:
         errors.append("no Colab badge")
-    if "Chapter contents" not in md:
+    if "Subject contents" not in md:
         errors.append("no navigation cell (use tools.nbbuild.nav)")
+    on_platform = any(part in path.parts for part in ("06-robot-platforms", "29-medical-rehabilitation-and-assistive-robotics"))
+    if on_platform and "load_robot(" not in "".join("".join(c["source"]) for c in code):
+        errors.append("a notebook about a robot platform must load a real robot model (rgkit.robots.load_robot)")
     has_img = any("image/png" in o.get("data", {}) for c in code for o in c.get("outputs", []))
     if not has_img:
         warnings.append("no figure output")
@@ -81,7 +84,7 @@ def check(path: Path):
 
 
 def main(argv):
-    paths = [Path(a).resolve() for a in argv] or sorted(list((ROOT / "MFoR").rglob("*.ipynb")) + list((ROOT / "RMC").rglob("*.ipynb")))
+    paths = [Path(a).resolve() for a in argv] or sorted(p for d in ROOT.glob("0[1-7]-*") for p in d.rglob("*.ipynb"))
     failed = 0
     for p in paths:
         e, w, kb = check(p)

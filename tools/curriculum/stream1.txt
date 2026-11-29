@@ -1,0 +1,221 @@
+@stream 1 | Foundations | 01-foundations
+The tools every other stream assumes: mathematics, software, electronics, mechanical design and simulation.
+
+@subject 1 | Mathematics for Robotics | mathematics-for-robotics | F | -
+about: The mathematics used across the guide, from linear algebra to Lie groups. Beginners start at chapter 1; research students need chapters 5 and 8 early.
+book: G. Strang, *Linear Algebra and Learning from Data* and *Introduction to Linear Algebra*
+book: M. Deisenroth, A. Faisal and C. Ong, *Mathematics for Machine Learning*
+book: S. Boyd and L. Vandenberghe, *Convex Optimization*
+book: J. Solà, J. Deray and D. Atchuthan, *A micro Lie theory for state estimation in robotics* | https://arxiv.org/abs/1812.01537
+book: K. M. Lynch and F. C. Park, *Modern Robotics*, Chapter 3 | https://hades.mech.northwestern.edu/index.php/Modern_Robotics
+course: CMU 16-811, Math Fundamentals for Robotics | https://www.cs.cmu.edu/~me/811
+course: Michigan ROB 501, Mathematics for Robotics | https://grizzle.robotics.umich.edu/education/rob501
+video: Michigan ROB 501 lectures | https://www.youtube.com/playlist?list=PLdPQZLMHRjDIzO99aE7yAtdOHSVHMXfYH
+
+== 1 | Vectors, matrices and linear maps | U | primer M1, M2
+topics: vectors and frames; dot and cross products; matrices as linear maps; rank and null space; determinant; change of basis
+nb: Vectors, frames and the cross product
+nb: Matrices as linear maps
+== 2 | Eigenvalues, SVD and least squares | U | primer M3
+topics: eigen-decomposition; symmetric and positive-definite matrices; quadratic forms; singular value decomposition; pseudoinverse; damped least squares; conditioning
+nb: Eigenvalues and quadratic forms
+nb: SVD, pseudoinverse and least squares
+== 3 | Calculus and differential equations | U | primer M4, M5
+topics: gradients, Jacobians and Hessians; chain rule; Taylor series; first- and second-order ODEs; state-space form; linearisation
+nb: Multivariable calculus for robotics
+nb: Ordinary differential equations and linearisation
+== 4 | Probability and statistics | U | Deisenroth et al.
+topics: axioms and conditional probability; Bayes rule; random vectors; Gaussian distributions; estimators; maximum likelihood and MAP; hypothesis testing
+nb: Probability and Bayes rule
+nb: Gaussians and estimation
+== 5 | Optimisation | G | Boyd and Vandenberghe
+topics: convexity; gradient, Newton and Gauss-Newton methods; line search; constraints and KKT conditions; quadratic programming; nonlinear least squares
+nb: Unconstrained optimisation
+nb: Constrained optimisation and quadratic programming
+== 6 | Numerical methods | U | primer M7
+topics: floating point; root finding; numerical integration; interpolation; linear solvers; stability of integrators
+nb: Numerical methods for robot computation
+== 7 | Transforms and signals | U | primer M6
+topics: Laplace, Fourier and Z transforms; convolution; sampling theorem; frequency response; filtering
+nb: Signals, transforms and filtering
+== 8 | Rotations and Lie groups | G | Solà et al.; Lynch and Park Ch. 3
+topics: SO(2), SO(3), SE(3); exponential and logarithm maps; adjoint; boxplus and boxminus; derivatives on manifolds; uncertainty on groups
+nb: Lie groups for robotics
+nb: Calculus and uncertainty on manifolds
+== 9 | Graphs and discrete mathematics | U | standard texts
+topics: graphs and trees; adjacency and Laplacian matrices; shortest paths; combinatorial complexity
+nb: Graphs for robotics
+== 10 | Research frontiers | R | survey papers
+topics: optimisation on manifolds; automatic and implicit differentiation; sum-of-squares programming; semidefinite relaxations and certifiable algorithms
+nb: Mathematical tools at the research frontier
+
+@subject 2 | Programming and Robot Software | programming-and-robot-software | F | -
+about: The software skills needed to run a robot: Linux, Python, C++, algorithms, ROS 2 and engineering practice.
+book: F. Martín Rico, *A Concise Introduction to Robot Programming with ROS 2*, 2nd ed. | https://github.com/fmrico/book_ros2
+book: T. Cormen, C. Leiserson, R. Rivest and C. Stein, *Introduction to Algorithms*
+book: B. Stroustrup, *A Tour of C++*
+course: University of Bremen, Robot Programming with ROS | https://ai.uni-bremen.de/teaching/cs-ros-ss25
+course: ETH Zurich, Programming for Robotics (ROS) | https://rsl.ethz.ch/education-students/lectures/ros.html
+link: ROS 2 releases (long-term support: Lyrical Luth, May 2026) | https://github.com/ros2/ros2/releases
+
+== 1 | Linux, shell and version control | U | tool documentation
+topics: file system and permissions; processes; shell scripting; Git branching and review; containers
+nb: Linux and Git for robot projects
+== 2 | Python for robotics | U | tool documentation
+topics: NumPy arrays and vectorisation; modules and packaging; testing; plotting; performance profiling
+nb: Scientific Python for robotics
+== 3 | C++ for robotics | U | Stroustrup
+topics: types and memory; RAII and smart pointers; templates; Eigen; CMake; debugging
+nb: Modern C++ essentials for robots
+== 4 | Data structures and algorithms | U | Cormen et al.
+topics: complexity; stacks, queues and heaps; hash tables; trees; graphs; kd-trees
+nb: Data structures used by robot algorithms
+== 5 | ROS 2 fundamentals | U | Martín Rico
+topics: nodes; topics, services and actions; parameters; launch files; workspaces and colcon
+nb: ROS 2 core concepts
+nb: Writing and launching ROS 2 packages
+== 6 | Robot description, frames and visualisation | G | ROS 2 documentation
+topics: URDF, SDF and MJCF; tf2 transform trees; RViz; bag recording and replay
+nb: Robot descriptions and transform trees
+== 7 | Control, manipulation and navigation stacks | G | project documentation
+topics: ros2_control; MoveIt 2; Nav2; behaviour trees in stacks
+nb: The standard ROS 2 stacks
+== 8 | Real-time systems and architecture | G | Lee and Seshia
+topics: latency and determinism; executors and QoS; real-time Linux; layered and behaviour-based architectures
+nb: Real-time software and robot architectures
+== 9 | Testing, deployment and maintenance | G | engineering practice
+topics: unit, integration and hardware-in-the-loop tests; continuous integration; edge compute; logging and field debugging
+nb: Testing and deploying robot software
+== 10 | Research frontiers | R | survey papers
+topics: verification of robot software; middleware performance; code generated by language models and its checking
+nb: Open problems in robot software
+
+@subject 3 | Electronics, Sensors, Actuators and Embedded Systems | electronics-sensors-actuators | F | 1
+about: The hardware between the algorithm and the world: circuits, sensors, motors, drives, microcontrollers and buses.
+book: D. Alciatore, *Introduction to Mechatronics and Measurement Systems*, 5th ed.
+book: E. Lee and S. Seshia, *Introduction to Embedded Systems*, 2nd ed. | https://ptolemy.berkeley.edu/books/leeseshia/
+book: P. Horowitz and W. Hill, *The Art of Electronics*
+book: A. Hughes and B. Drury, *Electric Motors and Drives*
+course: GATE 2027 Robotics and Automation syllabus, sections A.2 and B1 | https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/RA_GATE2027_Syllabus.pdf
+
+== 1 | Circuit analysis | U | Alciatore
+topics: sources and elements; Kirchhoff laws; node and mesh analysis; Thevenin and Norton; transient and sinusoidal response
+nb: Circuits for roboticists
+== 2 | Semiconductor devices and amplifiers | U | Horowitz and Hill
+topics: diodes; transistors and MOSFET switches; operational amplifiers; filters
+nb: Semiconductors, op-amps and filters
+== 3 | Digital logic | U | Alciatore
+topics: Boolean algebra; combinational circuits; flip-flops and counters; logic levels
+nb: Digital logic essentials
+== 4 | Sensors and signal conditioning | U | Alciatore
+topics: potentiometers and encoders; IMUs; force-torque and tactile sensors; range sensors; noise, calibration and conditioning
+nb: Proprioceptive sensors
+nb: Exteroceptive sensors and signal conditioning
+== 5 | Electric motors | G | Hughes and Drury
+topics: brushed DC; brushless DC and synchronous; stepper and servo; torque-speed curves; thermal limits
+nb: Motor models and selection
+== 6 | Drives, power and batteries | G | Hughes and Drury
+topics: H-bridge and PWM; current loops; field-oriented control; power budgets; battery management
+nb: Motor drives and power systems
+== 7 | Hydraulic and pneumatic actuation | U | Alciatore
+topics: cylinders and valves; flow and pressure relations; compliance; comparison with electric drives
+nb: Fluid power actuators
+== 8 | Microcontrollers and embedded programming | U | Lee and Seshia
+topics: processor, memory and I/O; timers and interrupts; ADC and DAC; concurrency; real-time operating systems
+nb: Microcontroller programming
+nb: Interrupts, scheduling and RTOS
+== 9 | Communication buses | G | standards documentation
+topics: UART, I2C and SPI; CAN and CAN FD; EtherCAT; timing and synchronisation
+nb: Robot communication buses
+== 10 | Data acquisition and sampled systems | G | Alciatore
+topics: sampling and aliasing; quantisation; anti-aliasing filters; timestamping and synchronisation
+nb: Data acquisition
+== 11 | Research frontiers | R | survey papers
+topics: series-elastic and quasi-direct-drive actuators; variable stiffness; event cameras; electronic skin
+nb: Actuation and sensing research directions
+
+@subject 4 | Mechanisms and Mechanical Design | mechanisms-and-design | F | 1
+about: How a robot body is shaped, strengthened, driven and built.
+book: R. Norton, *Design of Machinery*
+book: R. Budynas and K. Nisbett, *Shigley's Mechanical Engineering Design*
+book: F. Beer and E. R. Johnston, *Mechanics of Materials*
+book: J. J. Craig, *Introduction to Robotics*, Chapter 8
+course: GATE 2027 Robotics and Automation syllabus, section B2 | https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/RA_GATE2027_Syllabus.pdf
+
+== 1 | Statics and free-body diagrams | U | Beer and Johnston
+topics: equilibrium; friction; trusses and frames; internal forces
+nb: Statics for robot structures
+== 2 | Mechanics of materials | U | Beer and Johnston
+topics: stress and strain; bending and deflection; torsion; buckling; stiffness of links
+nb: Strength and stiffness of links
+== 3 | Planar mechanisms and linkages | U | Norton
+topics: Grashof condition; position, velocity and acceleration analysis; four-bar and slider-crank
+nb: Linkage analysis
+== 4 | Gears and transmissions | G | Norton; Shigley
+topics: gear trains; planetary, harmonic and cycloidal reducers; belts, cables and screws; backlash and efficiency
+nb: Robot transmissions
+== 5 | Machine elements | U | Shigley
+topics: bearings; shafts; fasteners; springs; fatigue
+nb: Machine elements in robots
+== 6 | Dynamics and vibration | G | Norton
+topics: rigid-body dynamics in the plane; free and forced vibration; resonance; isolation; balancing
+nb: Vibration of robot structures
+== 7 | Actuator selection and sizing | G | Craig Ch. 8
+topics: load cases; RMS and peak torque; reflected inertia; gear ratio choice
+nb: Sizing the actuators of an arm
+== 8 | CAD, materials and manufacturing | U | Shigley
+topics: parametric CAD; tolerances; metals, polymers and composites; machining and additive manufacturing
+nb: From CAD model to part
+== 9 | End-effectors and grippers | G | handbook chapters
+topics: jaw, vacuum, magnetic and soft grippers; gripping force; compliance devices
+nb: Gripper design
+== 10 | Manipulator mechanism design | G | Craig Ch. 8
+topics: task requirements; kinematic configuration; workspace measures; redundant and closed-chain structures; stiffness; position sensing
+nb: Workspace, torques and gear ratios <= MFoR/08-mechanism-design/8.1-workspace-torques-and-gear-ratios.ipynb !rewrite
+nb: Kinematic configuration and dexterity measures
+== 11 | Research frontiers | R | survey papers
+topics: computational design; co-design of body and controller; topology optimisation; compliant mechanisms
+nb: Co-design and computational design
+
+@subject 5 | Robot Simulation and Digital Twins | simulation-and-digital-twins | C | 1, 2
+about: How physics simulators work, how to use them, and how far their results can be trusted.
+book: MuJoCo documentation | https://mujoco.readthedocs.io/
+book: This repository's [MuJoCo guide](../../docs/MUJOCO.md)
+course: CMU 16-715, Advanced Robot Dynamics and Simulation | https://www.andrew.cmu.edu/user/amj1/classes/robotdynamics.html
+link: Isaac Lab release notes | https://docs.nvidia.com/isaaclab/references/release-notes
+link: Drake | https://drake.mit.edu
+
+== 1 | Simulation and its limits | U | course notes
+topics: models, states and time stepping; verification against analysis; sources of error
+nb: What a simulator computes
+== 2 | Rigid-body physics engines | G | Featherstone
+topics: generalised and maximal coordinates; constraint solvers; integrators; stability and time step
+nb: Inside a rigid-body engine
+== 3 | Contact and friction | G | CMU 16-715
+topics: penalty and soft contact; complementarity formulations; friction cones; restitution
+nb: Contact models
+== 4 | MuJoCo | U | MuJoCo documentation
+topics: MJCF; bodies, joints and actuators; sensors; rendering; Menagerie robot models
+nb: Modelling robots in MuJoCo
+nb: Control experiments in MuJoCo
+== 5 | GPU-parallel simulation | G | project documentation
+topics: batched environments; MJX and MuJoCo Warp; Isaac Lab; Newton; Genesis
+nb: Massively parallel simulation
+== 6 | Gazebo with ROS 2 | U | Gazebo documentation
+topics: worlds and models; sensor plugins; bridge to ROS 2
+nb: Simulating a ROS 2 robot
+== 7 | Sensor and camera simulation | G | project documentation
+topics: rendering pipelines; depth and LiDAR; noise models; domain randomisation
+nb: Simulated sensors
+== 8 | Identification and sim-to-real | G | survey papers
+topics: parameter identification; reality gap; randomisation; online adaptation
+nb: Closing the reality gap
+== 9 | Digital twins and hardware-in-the-loop | G | survey papers
+topics: twin architectures; synchronisation; hardware-in-the-loop testing
+nb: Digital twins
+== 10 | Benchmarks and reproducibility | G | benchmark papers
+topics: task suites; metrics; seeds and statistics; reporting
+nb: Evaluating results in simulation
+== 11 | Research frontiers | R | survey papers
+topics: differentiable simulation; learned simulators; generative world models as simulators
+nb: Differentiable and learned simulation
